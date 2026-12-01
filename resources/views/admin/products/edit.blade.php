@@ -121,15 +121,8 @@
                             </div>
                         </div>
 
-                        <!-- Harga & Stok Inventori -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5">
-                            <div class="flex items-center justify-between gap-2">
-                                <h3 class="text-sm font-extrabold text-slate-900">Harga &amp; Stok Inventori</h3>
-                                <span class="text-xs font-semibold text-slate-500">
-                                    Laba/Unit:
-                                    <strong :class="margin >= 0 ? 'text-emerald-600' : 'text-rose-600'" x-text="formatRp(margin)"></strong>
-                                </span>
-                            </div>
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
+                            <h2 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Harga, Stok &amp; Kadaluarsa</h2>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
@@ -166,6 +159,7 @@
                                     @enderror
                                 </div>
 
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>
                                     <label for="stock" class="block text-xs font-bold text-slate-700 mb-1.5">
                                         Stok <span class="text-rose-500">*</span>
@@ -183,20 +177,18 @@
                                 </div>
 
                                 <div>
-                                    <label for="min_stock" class="block text-xs font-bold text-slate-700 mb-1.5">
-                                        Batas Minimum Stok <span class="text-rose-500">*</span>
-                                    </label>
-                                    <input id="min_stock"
-                                           type="number"
-                                           name="min_stock"
-                                           min="0"
-                                           value="{{ $initialMinStock }}"
-                                           class="w-full px-4 py-2.5 rounded-xl bg-slate-50/60 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition"
-                                           required>
-                                    <p class="text-[11px] text-slate-400 mt-1">Peringatan stok menipis muncul jika stok &le; nilai ini.</p>
-                                    @error('min_stock')
-                                        <p class="text-rose-600 text-xs font-semibold mt-1">{{ $message }}</p>
-                                    @enderror
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Batas Minimum Stok <span class="text-rose-500">*</span></label>
+                                    <input type="number" name="min_stock" value="{{ old('min_stock', $product->min_stock) }}" min="0"
+                                           class="w-full px-4 py-2.5 bg-slate-50 border-slate-200 rounded-xl text-sm focus:bg-white focus:border-indigo-500 focus:ring-indigo-500 transition" required>
+                                    <p class="text-[11px] text-slate-400 mt-1">Peringatan stok menipis jika stok &le; nilai ini.</p>
+                                    @error('min_stock')<p class="text-rose-600 text-xs font-medium mt-1">{{ $message }}</p>@enderror
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Kadaluarsa</label>
+                                    <input type="date" name="expired_date" value="{{ old('expired_date', $product->expired_date?->format('Y-m-d')) }}"
+                                           class="w-full px-4 py-2.5 bg-slate-50 border-slate-200 rounded-xl text-sm focus:bg-white focus:border-indigo-500 focus:ring-indigo-500 transition">
+                                    <p class="text-[11px] text-slate-400 mt-1">Kosongkan jika produk non-kadaluarsa.</p>
+                                    @error('expired_date')<p class="text-rose-600 text-xs font-medium mt-1">{{ $message }}</p>@enderror
                                 </div>
                             </div>
                         </div>
