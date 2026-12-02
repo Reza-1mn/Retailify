@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToStore;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
+    use BelongsToStore;
+
     protected $fillable = [
         'category_id',
         'sku',

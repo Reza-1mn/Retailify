@@ -73,7 +73,7 @@
                             @if (Route::has('register'))
                                 <a href="{{ route('register') }}"
                                    class="px-5 py-2 rounded-full bg-indigo-500 hover:bg-indigo-400 text-white text-xs sm:text-sm font-bold tracking-wide transition shadow-md">
-                                    DAFTAR ADMIN
+                                    DAFTAR
                                 </a>
                             @endif
                         @endauth

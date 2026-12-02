@@ -13,8 +13,17 @@ class CashierController extends Controller
 {
     public function index()
     {
-        $cashiers = User::where('role', 'kasir')->latest()->get();
-        $admins   = User::where('role', 'admin')->latest()->get();
+        $storeId = Auth::user()->store_id;
+
+        $cashiers = User::where('role', 'kasir')
+            ->when(!is_null($storeId), fn ($q) => $q->where('store_id', $storeId))
+            ->latest()
+            ->get();
+
+        $admins = User::where('role', 'admin')
+            ->when(!is_null($storeId), fn ($q) => $q->where('store_id', $storeId))
+            ->latest()
+            ->get();
 
         return view('admin.cashiers.index', compact('cashiers', 'admins'));
     }
@@ -39,6 +48,7 @@ class CashierController extends Controller
             'email'             => $validated['email'],
             'password'          => Hash::make($validated['password']),
             'role'              => 'kasir',
+            'store_id'          => Auth::user()->store_id,
             'email_verified_at' => now(),
         ]);
 
@@ -48,7 +58,11 @@ class CashierController extends Controller
 
     public function edit(User $cashier)
     {
-        abort_if($cashier->role !== 'kasir', 403, 'Hanya akun kasir yang dapat dikelola di halaman ini.');
+        abort_if($cashier->role !== 'kasir', 403, 'Hanya akun kasir yang dapat dikelola dihalaman ini.');
+        abort_if(
+            !is_null(Auth::user()->store_id) && (int) $cashier->store_id !== (int) Auth::user()->store_id,
+            403
+        );
 
         return view('admin.cashiers.edit', compact('cashier'));
     }
@@ -56,6 +70,10 @@ class CashierController extends Controller
     public function update(Request $request, User $cashier)
     {
         abort_if($cashier->role !== 'kasir', 403);
+        abort_if(
+            !is_null(Auth::user()->store_id) && (int) $cashier->store_id !== (int) Auth::user()->store_id,
+            403
+        );
 
         $request->merge(['email' => strtolower((string) $request->email)]);
 
@@ -83,6 +101,10 @@ class CashierController extends Controller
     public function destroy(User $cashier)
     {
         abort_if($cashier->role !== 'kasir' || $cashier->id === Auth::id(), 403);
+        abort_if(
+            !is_null(Auth::user()->store_id) && (int) $cashier->store_id !== (int) Auth::user()->store_id,
+            403
+        );
 
         if ($cashier->avatar && Storage::disk('public')->exists($cashier->avatar)) {
             Storage::disk('public')->delete($cashier->avatar);
