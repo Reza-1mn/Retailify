@@ -1,10 +1,14 @@
 <?php
 
 namespace App\Models;
+
+use App\Traits\BelongsToStore;
 use Illuminate\Database\Eloquent\Model;
 
 class StockLog extends Model
 {
+    use BelongsToStore;
+
     protected $fillable = [
         'product_id', 'user_id', 'supplier_id', 'type', 'qty', 'notes'
     ];

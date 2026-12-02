@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+
+use App\Traits\BelongsToStore;
 use Illuminate\Database\Eloquent\Model;
 
 class StockMovement extends Model
 {
+    use BelongsToStore;
+
     protected $guarded = [];
 
     public function product()
