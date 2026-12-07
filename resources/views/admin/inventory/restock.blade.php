@@ -112,18 +112,39 @@
                             <p class="text-xs text-slate-400 mt-0.5">Tambah stok dari supplier</p>
                         </div>
                     </div>
-                    <form action="{{ route('admin.inventory.restock.store') }}" method="POST" class="p-6 space-y-4">
+                    <form action="{{ route('admin.inventory.restock.store') }}" method="POST" class="p-6 space-y-4"
+                          x-data="{ rows: [0], nextRow: 1 }">
                         @csrf
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-2">Produk</label>
-                            <select name="product_id" required class="w-full rounded-xl border-slate-200 bg-slate-50 text-sm focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white">
-                                <option value="">-- Pilih Produk --</option>
-                                @foreach($products as $product)
-                                    <option value="{{ $product->id }}" @selected(old('product_id') == $product->id)>
-                                        [{{ $product->sku }}] {{ $product->name }} (Stok: {{ $product->stock }})
-                                    </option>
-                                @endforeach
-                            </select>
+                        <div class="space-y-3">
+                            <template x-for="(row, index) in rows" :key="row">
+                                <div class="grid grid-cols-1 sm:grid-cols-[1fr_120px_auto] gap-2 items-end">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Produk</label>
+                                        <select :name="'products[' + row + '][product_id]'" required
+                                                class="w-full rounded-xl border-slate-200 bg-white text-sm text-slate-800 focus:border-indigo-500 focus:ring-indigo-500">
+                                            <option value="">-- Pilih Produk --</option>
+                                            @foreach($products as $product)
+                                                <option value="{{ $product->id }}">
+                                                    [{{ $product->sku }}] {{ $product->name }} (Stok: {{ $product->stock }})
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Jumlah</label>
+                                        <input type="number" :name="'products[' + row + '][qty]'" min="1" required placeholder="Qty"
+                                               class="w-full rounded-xl border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-indigo-500">
+                                    </div>
+                                    <button type="button" x-show="rows.length > 1" @click="rows.splice(index, 1)"
+                                            class="px-3 py-2.5 rounded-xl border border-rose-200 text-rose-600 text-xs font-bold hover:bg-rose-50">
+                                        Hapus
+                                    </button>
+                                </div>
+                            </template>
+                            <button type="button" @click="rows.push(nextRow++)"
+                                    class="text-xs font-bold text-indigo-600 hover:text-indigo-700">
+                                + Tambah Produk
+                            </button>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 mb-2">Supplier <span class="text-slate-400 font-medium">(Opsional)</span></label>
@@ -133,11 +154,6 @@
                                     <option value="{{ $supplier->id }}" @selected(old('supplier_id') == $supplier->id)>{{ $supplier->name }}</option>
                                 @endforeach
                             </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-2">Jumlah Masuk (Qty)</label>
-                            <input type="number" name="qty" min="1" value="{{ old('qty') }}" required placeholder="Contoh: 20"
-                                   class="w-full rounded-xl border-slate-200 bg-slate-50 text-sm focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 mb-2">Catatan <span class="text-slate-400 font-medium">(Opsional)</span></label>
