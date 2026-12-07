@@ -7,6 +7,7 @@ use App\Models\StockLog;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class InventoryController extends Controller
 {
@@ -27,30 +28,49 @@ class InventoryController extends Controller
      */
     public function storeRestock(Request $request)
     {
+        $storeId = $request->user()->store_id;
+        $productIdRule = ['required', 'integer'];
+        $supplierIdRule = ['nullable', 'integer'];
+
+        if (! is_null($storeId)) {
+            $productIdRule[] = Rule::exists('products', 'id')->where(
+                fn ($query) => $query->where('store_id', $storeId)
+            );
+            $supplierIdRule[] = Rule::exists('suppliers', 'id')->where(
+                fn ($query) => $query->where('store_id', $storeId)
+            );
+        } else {
+            $productIdRule[] = 'exists:products,id';
+            $supplierIdRule[] = 'exists:suppliers,id';
+        }
+
         $validated = $request->validate([
-            'product_id'  => ['required', 'exists:products,id'],
-            'supplier_id' => ['nullable', 'exists:suppliers,id'],
-            'qty'         => ['required', 'integer', 'min:1'],
-            'notes'       => ['nullable', 'string', 'max:255'],
+            'products' => ['required', 'array', 'min:1'],
+            'products.*.product_id' => [...$productIdRule, 'distinct'],
+            'products.*.qty' => ['required', 'integer', 'min:1'],
+            'supplier_id' => $supplierIdRule,
+            'notes' => ['nullable', 'string', 'max:255'],
         ]);
 
         DB::transaction(function () use ($validated, $request) {
-            $product = Product::lockForUpdate()->findOrFail($validated['product_id']);
-            $product->increment('stock', $validated['qty']);
+            foreach ($validated['products'] as $item) {
+                $product = Product::lockForUpdate()->findOrFail($item['product_id']);
+                $product->increment('stock', $item['qty']);
 
-            StockLog::create([
-                'product_id'  => $product->id,
-                'user_id'     => $request->user()->id,
-                'supplier_id' => $validated['supplier_id'] ?? null,
-                'type'        => 'in',
-                'qty'         => $validated['qty'],
-                'notes'       => $validated['notes'] ?: 'Restock barang masuk',
-            ]);
+                StockLog::create([
+                    'product_id' => $product->id,
+                    'user_id' => $request->user()->id,
+                    'supplier_id' => $validated['supplier_id'] ?? null,
+                    'type' => 'in',
+                    'qty' => $item['qty'],
+                    'notes' => $validated['notes'] ?: 'Restock barang masuk',
+                ]);
+            }
         });
 
         return redirect()
             ->route('admin.inventory.restock')
-            ->with('success', 'Stok barang berhasil ditambahkan dan tercatat di riwayat stok.');
+            ->with('success', 'Stok beberapa produk berhasil ditambahkan dan tercatat di riwayat stok.');
     }
 
     /**
