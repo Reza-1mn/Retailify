@@ -23,6 +23,7 @@ class ReportController extends Controller
     {
         $this->authorizeAdmin();
 
+        $storeId = Auth::user()->store_id;
         $startDate = $request->input('start_date', now()->startOfMonth()->toDateString());
         $endDate = $request->input('end_date', now()->toDateString());
 
@@ -31,6 +32,7 @@ class ReportController extends Controller
 
         // Data Transaksi dalam rentang tanggal
         $transactions = Transaction::with(['user', 'details.product'])
+            ->when(!is_null($storeId), fn ($q) => $q->where('transactions.store_id', $storeId))
             ->whereBetween('created_at', [$start, $end])
             ->latest()
             ->get();
@@ -40,7 +42,12 @@ class ReportController extends Controller
 
         // Hitung Estimasi HPP (Modal) & Laba Kotor
         $details = TransactionDetail::with('product')
-            ->whereHas('transaction', fn($q) => $q->whereBetween('created_at', [$start, $end]))
+            ->whereHas('transaction', function ($q) use ($start, $end, $storeId) {
+                $q->whereBetween('created_at', [$start, $end]);
+                if (!is_null($storeId)) {
+                    $q->where('transactions.store_id', $storeId);
+                }
+            })
             ->get();
 
         $totalCost = $details->sum(fn($d) => ($d->product->buy_price ?? 0) * $d->qty);
@@ -48,25 +55,35 @@ class ReportController extends Controller
         $totalItemsSold = $details->sum('qty');
 
         // Pergerakan Stok (Masuk vs Keluar)
-        $stockIn = StockMovement::where('type', 'in')->whereBetween('created_at', [$start, $end])->sum('qty');
-        $stockOut = StockMovement::where('type', 'out')->whereBetween('created_at', [$start, $end])->sum('qty');
+        $stockIn = StockMovement::where('type', 'in')
+            ->when(!is_null($storeId), fn ($q) => $q->where('stock_movements.store_id', $storeId))
+            ->whereBetween('created_at', [$start, $end])
+            ->sum('qty');
+
+        $stockOut = StockMovement::where('type', 'out')
+            ->when(!is_null($storeId), fn ($q) => $q->where('stock_movements.store_id', $storeId))
+            ->whereBetween('created_at', [$start, $end])
+            ->sum('qty');
 
         // Ringkasan Performa per Produk
-        $productSummary = Product::with('category')->get()->map(function ($product) use ($details) {
-            $soldQty = $details->where('product_id', $product->id)->sum('qty');
-            $revenue = $details->where('product_id', $product->id)->sum('subtotal');
-            $profit = $revenue - ($soldQty * $product->buy_price);
+        $productSummary = Product::with('category')
+            ->when(!is_null($storeId), fn ($q) => $q->where('products.store_id', $storeId))
+            ->get()
+            ->map(function ($product) use ($details) {
+                $soldQty = $details->where('product_id', $product->id)->sum('qty');
+                $revenue = $details->where('product_id', $product->id)->sum('subtotal');
+                $profit = $revenue - ($soldQty * $product->buy_price);
 
-            return (object) [
-                'sku' => $product->sku,
-                'name' => $product->name,
-                'category' => $product->category->name ?? '-',
-                'current_stock' => $product->stock,
-                'sold_qty' => $soldQty,
-                'revenue' => $revenue,
-                'profit' => $profit,
-            ];
-        })->sortByDesc('sold_qty');
+                return (object) [
+                    'sku' => $product->sku,
+                    'name' => $product->name,
+                    'category' => $product->category->name ?? '-',
+                    'current_stock' => $product->stock,
+                    'sold_qty' => $soldQty,
+                    'revenue' => $revenue,
+                    'profit' => $profit,
+                ];
+            })->sortByDesc('sold_qty');
 
         return view('reports.index', compact(
             'startDate',
@@ -87,6 +104,7 @@ class ReportController extends Controller
     {
         $this->authorizeAdmin();
 
+        $storeId = Auth::user()->store_id;
         $startDate = $request->input('start_date', now()->startOfMonth()->toDateString());
         $endDate = $request->input('end_date', now()->toDateString());
 
@@ -94,6 +112,7 @@ class ReportController extends Controller
         $end = Carbon::parse($endDate)->endOfDay();
 
         $transactions = Transaction::with(['user', 'details.product'])
+            ->when(!is_null($storeId), fn ($q) => $q->where('transactions.store_id', $storeId))
             ->whereBetween('created_at', [$start, $end])
             ->orderBy('created_at')
             ->get();
@@ -147,6 +166,7 @@ class ReportController extends Controller
     {
         $this->authorizeAdmin();
 
+        $storeId = Auth::user()->store_id;
         $startDate = $request->input('start_date', now()->startOfMonth()->toDateString());
         $endDate = $request->input('end_date', now()->toDateString());
 
@@ -154,6 +174,7 @@ class ReportController extends Controller
         $end = Carbon::parse($endDate)->endOfDay();
 
         $transactions = Transaction::with(['user', 'details.product'])
+            ->when(!is_null($storeId), fn ($q) => $q->where('transactions.store_id', $storeId))
             ->whereBetween('created_at', [$start, $end])
             ->orderBy('created_at')
             ->get();
@@ -161,7 +182,12 @@ class ReportController extends Controller
         $totalRevenue = $transactions->sum('total_amount');
 
         $details = TransactionDetail::with('product')
-            ->whereHas('transaction', fn($q) => $q->whereBetween('created_at', [$start, $end]))
+            ->whereHas('transaction', function ($q) use ($start, $end, $storeId) {
+                $q->whereBetween('created_at', [$start, $end]);
+                if (!is_null($storeId)) {
+                    $q->where('transactions.store_id', $storeId);
+                }
+            })
             ->get();
 
         $totalCost = $details->sum(fn($d) => ($d->product->buy_price ?? 0) * $d->qty);

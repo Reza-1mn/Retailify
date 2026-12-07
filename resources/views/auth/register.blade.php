@@ -1,10 +1,10 @@
 <x-guest-layout>
     <div class="text-center mb-7">
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Buat Akun Baru
+            Daftar Pemilik Toko
         </h1>
         <p class="text-sm text-slate-500 mt-1.5">
-            Daftarkan akun untuk mulai mengelola transaksi kasir dan stok.
+            Buat akun Admin untuk mengelola toko, stok, dan akun kasir Anda.
         </p>
     </div>
 
@@ -17,7 +17,7 @@
         <div>
             <label for="name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
             <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name"
-                   placeholder="Contoh: Reza Saputra"
+                   placeholder="Contoh: Toko Retailify"
                    class="w-full px-4 py-3 rounded-xl bg-slate-50/80 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none transition" />
             <x-input-error :messages="$errors->get('name')" class="mt-1.5 text-xs text-rose-600" />
         </div>
