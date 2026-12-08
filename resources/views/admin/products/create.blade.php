@@ -10,7 +10,7 @@
 
     <div x-data="{
              sku: '{{ old('sku', $defaultSku) }}',
-             costPrice: Number('{{ old('cost_price', 0) }}') || 0,
+             costPrice: Number('{{ old('buy_price', old('cost_price', 0)) }}') || 0,
              sellPrice: Number('{{ old('sell_price', 0) }}') || 0,
              isActive: {{ old('is_active', 1) ? 'true' : 'false' }},
              previewUrl: null,
@@ -140,18 +140,18 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="cost_price" class="block text-xs font-bold text-slate-700 mb-1.5">
+                                    <label for="buy_price" class="block text-xs font-bold text-slate-700 mb-1.5">
                                         Harga Beli / Modal (Rp) <span class="text-rose-500">*</span>
                                     </label>
-                                    <input id="cost_price"
+                                    <input id="buy_price"
                                            type="number"
-                                           name="cost_price"
+                                           name="buy_price"
                                            min="0"
                                            step="1"
                                            x-model.number="costPrice"
                                            class="w-full px-4 py-2.5 rounded-xl bg-slate-50/60 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition"
                                            required>
-                                    @error('cost_price')
+                                    @error('buy_price')
                                         <p class="text-rose-600 text-xs font-semibold mt-1">{{ $message }}</p>
                                     @enderror
                                 </div>
@@ -172,6 +172,43 @@
                                         <p class="text-rose-600 text-xs font-semibold mt-1">{{ $message }}</p>
                                     @enderror
                                 </div>
+
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="discount_percent" class="block text-xs font-bold text-slate-700 mb-1.5">Diskon Produk (%)</label>
+                                    <input id="discount_percent"
+                                           type="number"
+                                           name="discount_percent"
+                                           min="0"
+                                           max="100"
+                                           step="0.01"
+                                           value="{{ old('discount_percent', '0.00') }}"
+                                           class="w-full px-4 py-2.5 rounded-xl bg-slate-50/60 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition"
+                                           required>
+                                    <p class="text-[11px] text-slate-400 mt-1">0% berarti tidak ada diskon.</p>
+                                    @error('discount_percent')
+                                        <p class="text-rose-600 text-xs font-semibold mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                                <div>
+                                    <label for="tax_percent" class="block text-xs font-bold text-slate-700 mb-1.5">Pajak Produk (%)</label>
+                                    <input id="tax_percent"
+                                           type="number"
+                                           name="tax_percent"
+                                           min="0"
+                                           max="100"
+                                           step="0.01"
+                                           value="{{ old('tax_percent', '0.00') }}"
+                                           class="w-full px-4 py-2.5 rounded-xl bg-slate-50/60 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 outline-none transition"
+                                           required>
+                                    <p class="text-[11px] text-slate-400 mt-1">Pajak dihitung setelah diskon; nilai dibulatkan ke rupiah terdekat per item.</p>
+                                    @error('tax_percent')
+                                        <p class="text-rose-600 text-xs font-semibold mt-1">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>

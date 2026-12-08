@@ -89,14 +89,30 @@
                     <div class="min-w-0">
                         <p class="font-bold text-slate-800 truncate" x-text="item.name"></p>
                         <p class="text-[11px] text-slate-400" x-text="item.qty + ' x ' + formatRupiah(item.price)"></p>
+                        <p class="text-[11px] text-rose-600" x-show="item.discount_amount > 0"
+                           x-text="'Diskon ' + item.discount_percent + '%: -' + formatRupiah(item.discount_amount)"></p>
+                        <p class="text-[11px] text-slate-400" x-show="item.tax_amount > 0"
+                           x-text="'Pajak ' + item.tax_percent + '%: ' + formatRupiah(item.tax_amount)"></p>
                     </div>
-                    <span class="font-extrabold text-slate-900 shrink-0" x-text="formatRupiah(item.price * item.qty)"></span>
+                    <span class="font-extrabold text-slate-900 shrink-0" x-text="formatRupiah(item.subtotal)"></span>
                 </div>
             </template>
         </div>
 
         <!-- Ringkasan Pembayaran -->
         <div class="px-6 py-4 bg-slate-50/70 space-y-2 text-xs">
+            <div class="flex justify-between text-slate-600">
+                <span>Subtotal</span>
+                <span x-text="formatRupiah(receipt.subtotal_amount)"></span>
+            </div>
+            <div class="flex justify-between text-rose-600" x-show="receipt.discount_amount > 0">
+                <span>Diskon</span>
+                <span x-text="'-' + formatRupiah(receipt.discount_amount)"></span>
+            </div>
+            <div class="flex justify-between text-slate-600" x-show="receipt.tax_amount > 0">
+                <span>Pajak</span>
+                <span x-text="formatRupiah(receipt.tax_amount)"></span>
+            </div>
             <div class="flex justify-between text-sm font-extrabold text-slate-900">
                 <span>Total Bayar</span>
                 <span x-text="formatRupiah(receipt.total_amount)"></span>
