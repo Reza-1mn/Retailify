@@ -35,7 +35,7 @@ html.dark {
     --ui-avatar-ring: #1a2234;
 }
 
-/* 1. Tombol Utama Sinkron dengan 5 Warna Tema (--brand-*) */
+/* 1. Tombol Utama Sinkron dengan Warna Tema (--brand-*) */
 .btn-primary-theme {
     background-color: var(--brand-600, #6366f1) !important;
     color: #ffffff !important;
@@ -43,6 +43,10 @@ html.dark {
 }
 .btn-primary-theme:hover:not(:disabled) {
     background-color: var(--brand-700, #5558d9) !important;
+}
+.btn-primary-theme:disabled {
+    opacity: 0.55 !important;
+    cursor: not-allowed;
 }
 
 /* 2. Tombol Delete di Tabel */
@@ -56,6 +60,10 @@ html.dark {
     color: var(--ui-danger-hover) !important;
     background-color: var(--ui-danger-soft) !important;
     border-color: var(--ui-danger-border) !important;
+}
+.btn-danger-soft:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed;
 }
 
 /* 3. Tombol Bulk Delete */

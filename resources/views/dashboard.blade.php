@@ -45,7 +45,7 @@
         $lowStockProducts = \App\Models\Product::whereColumn('stock', '<=', 'min_stock')->orderBy('stock')->get();
 
         // 3. Top 4 Produk Terlaris
-        $topProducts = \App\Models\TransactionDetail::selectRaw('product_id, SUM(qty) as total_sold, SUM(subtotal) as total_revenue')
+        $topProducts = \App\Models\TransactionDetail::selectRaw('product_id, SUM(qty) as total_sold, SUM(subtotal - tax_amount) as total_revenue')
             ->with('product')
             ->groupBy('product_id')
             ->orderByDesc('total_sold')
