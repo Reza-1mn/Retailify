@@ -4,22 +4,21 @@
             <h1 class="text-base sm:text-lg font-extrabold text-slate-900">Dashboard Operasional</h1>
             <span class="hidden sm:inline-block text-slate-300">|</span>
             <span class="hidden sm:inline-block text-xs font-medium text-slate-500">
-                {{ now()->format('d M Y') }}
+                {{ date('d M Y') }}
             </span>
         </div>
     </x-slot>
 
     @php
-        // 1. Satu Query Agregat untuk Penjualan 7 Hari Terakhir (termasuk Hari Ini & Kemarin)
-        $startDate = today()->subDays(6)->startOfDay();
+        $startDate = date('Y-m-d 00:00:00', strtotime('-6 days'));
         $dailySales = \App\Models\Transaction::where('created_at', '>=', $startDate)
             ->selectRaw('DATE(created_at) as date, SUM(total_amount) as total, COUNT(*) as count')
             ->groupBy('date')
             ->get()
             ->keyBy('date');
 
-        $todayKey = today()->toDateString();
-        $yesterdayKey = today()->subDay()->toDateString();
+        $todayKey = date('Y-m-d');
+        $yesterdayKey = date('Y-m-d', strtotime('-1 day'));
 
         $todaySales = (float) ($dailySales[$todayKey]->total ?? 0);
         $yesterdaySales = (float) ($dailySales[$yesterdayKey]->total ?? 0);
@@ -33,28 +32,29 @@
         $chartLabels = [];
         $chartData = [];
         for ($i = 6; $i >= 0; $i--) {
-            $date = today()->subDays($i);
-            $chartLabels[] = $date->format('d M');
-            $chartData[] = (float) ($dailySales[$date->toDateString()]->total ?? 0);
+            $ts = strtotime("-{$i} days");
+            $dayKey = date('Y-m-d', $ts);
+            $chartLabels[] = date('d M', $ts);
+            $chartData[] = (float) ($dailySales[$dayKey]->total ?? 0);
         }
 
-        // 2. Satu Query Agregat Total Katalog & Stok + Daftar Stok Menipis
         $productStats = \App\Models\Product::selectRaw('COUNT(*) as total_sku, COALESCE(SUM(stock), 0) as total_units')->first();
         $totalProducts = (int) ($productStats->total_sku ?? 0);
         $totalStockUnits = (int) ($productStats->total_units ?? 0);
-        $lowStockProducts = \App\Models\Product::whereColumn('stock', '<=', 'min_stock')->orderBy('stock')->get();
+        $lowStockProducts = \App\Models\Product::whereColumn('stock', '<=', 'min_stock')
+            ->orderBy('stock')
+            ->limit(6)
+            ->get();
 
-        // 3. Top 4 Produk Terlaris
-        $topProducts = \App\Models\TransactionDetail::selectRaw('product_id, SUM(qty) as total_sold, SUM(subtotal - tax_amount) as total_revenue')
-            ->with('product')
+        $topProducts = \App\Models\TransactionDetail::selectRaw('product_id, SUM(qty) as total_sold, SUM(subtotal) as total_revenue')
+            ->with('product:id,name')
             ->groupBy('product_id')
             ->orderByDesc('total_sold')
             ->take(4)
             ->get();
         $maxSold = $topProducts->max('total_sold') ?: 1;
 
-        // 4. 6 Transaksi Terbaru
-        $latestTransactions = \App\Models\Transaction::with('user')
+        $latestTransactions = \App\Models\Transaction::with('user:id,name')
             ->withCount('details')
             ->latest()
             ->take(6)
@@ -228,7 +228,9 @@
                 <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                         <h3 class="text-sm font-extrabold text-slate-900">Riwayat Transaksi Terakhir</h3>
-                        <span class="text-xs text-slate-400">6 transaksi terbaru</span>
+                        <a href="{{ route('reports.index') }}" class="text-xs font-bold text-slate-700 hover:text-slate-900 transition">
+                            Lihat Laporan &rarr;
+                        </a>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
@@ -248,7 +250,7 @@
                                         <td class="px-5 py-3 font-medium text-slate-700">{{ $trx->user->name ?? '-' }}</td>
                                         <td class="px-5 py-3 text-slate-500">{{ $trx->details_count }} jenis</td>
                                         <td class="px-5 py-3 font-extrabold text-slate-900">Rp {{ number_format($trx->total_amount, 0, ',', '.') }}</td>
-                                        <td class="px-5 py-3 text-slate-400">{{ $trx->created_at->format('d M, H:i') }}</td>
+                                        <td class="px-5 py-3 text-slate-400">{{ date('d M, H:i', strtotime($trx->created_at)) }}</td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -311,7 +313,6 @@
         </div>
     </div>
 
-    <!-- Chart.js dengan Debounce Observer (Anti-Freeze) & Sinkron Tema -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         (function () {
