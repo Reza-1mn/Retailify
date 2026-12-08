@@ -53,3 +53,54 @@ main .max-w-6xl {
     padding-left: 1.5rem !important;
     padding-right: 1.5rem !important;
 }
+
+/* =========================================================
+   PRINT STRUK POS
+   ========================================================= */
+@media print {
+    @page {
+        margin: 8mm;
+    }
+
+    body,
+    body * {
+        visibility: hidden !important;
+    }
+
+    #pos-print-root,
+    #pos-print-root * {
+        visibility: visible !important;
+    }
+
+    #pos-print-root {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible !important;
+        z-index: 99999 !important;
+    }
+
+    #pos-receipt-card {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 8px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .no-print,
+    button {
+        display: none !important;
+    }
+}

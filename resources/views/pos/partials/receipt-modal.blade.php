@@ -10,16 +10,24 @@
             overflow: visible !important;
             position: static !important;
         }
-        body > *:not(#pos-print-root) {
-            display: none !important;
+        body, body * {
+            visibility: hidden !important;
+        }
+        #pos-print-root,
+        #pos-print-root * {
+            visibility: visible !important;
         }
         #pos-print-root {
             display: block !important;
-            position: static !important;
+            position: fixed !important;
+            inset: 0 !important;
             width: 100% !important;
+            height: auto !important;
             padding: 0 !important;
             margin: 0 !important;
             background: #ffffff !important;
+            overflow: visible !important;
+            z-index: 99999 !important;
         }
         #pos-receipt-card {
             box-shadow: none !important;

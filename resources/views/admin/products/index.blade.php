@@ -1,4 +1,10 @@
 <x-app-layout>
+    <x-slot name="header">
+        <div class="flex items-center space-x-2">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900">Manajemen Produk</h1>
+        </div>
+    </x-slot>
+
     @php
         $totalCount = $products->count();
         $activeCount = $products->where('is_active', true)->count();
@@ -33,7 +39,7 @@
 
         <div class="w-full px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
 
-            <!-- Header Bar -->
+            <!-- Header Bar Konten (Breadcrumb + Judul + Tombol Aksi) -->
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-2 text-xs font-medium text-slate-400">
@@ -41,7 +47,7 @@
                         <span>/</span>
                         <span class="text-indigo-600 font-semibold">Manage Products</span>
                     </div>
-                    <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">Manage Products</h1>
+                    <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">Manage Products</h2>
                 </div>
 
                 <div class="flex items-center gap-2.5">
@@ -52,7 +58,7 @@
                     <a href="{{ route('admin.products.create') }}"
                        class="btn-primary-theme inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold shadow-xs">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                        <span>Add Product</span>
+                        <span>+ Add Product</span>
                     </a>
                 </div>
             </div>

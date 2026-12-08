@@ -1,9 +1,9 @@
 <x-guest-layout>
     <div class="text-center mb-8">
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
             Selamat Datang Kembali
         </h1>
-        <p class="text-sm text-slate-500 mt-1.5">
+        <p class="text-sm text-zinc-500 mt-1.5">
             Masukkan email dan kata sandi untuk mengakses akun Retailify.
         </p>
     </div>
@@ -12,28 +12,28 @@
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <form method="POST" action="{{ route('login') }}" class="space-y-5"
-            x-data="{ showPassword: false, submitting: false }"
-            @submit="submitting = true">
+          x-data="{ showPassword: false, submitting: false }"
+          @submit="submitting = true">
         @csrf
 
         <!-- Email Address -->
         <div>
-            <label for="email" class="block text-xs font-bold text-slate-700 mb-1.5">Email</label>
+            <label for="email" class="block text-xs font-bold text-zinc-800 mb-1.5">Email</label>
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
                    placeholder="kasir@retailify.test"
-                   class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none transition" />
+                   class="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/15 outline-none transition" />
             <x-input-error :messages="$errors->get('email')" class="mt-1.5 text-xs text-rose-600" />
         </div>
 
         <!-- Password dengan Toggle Lihat Sandi -->
         <div>
-            <label for="password" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+            <label for="password" class="block text-xs font-bold text-zinc-800 mb-1.5">Password</label>
             <div class="relative">
                 <input id="password" :type="showPassword ? 'text' : 'password'" name="password" required autocomplete="current-password"
                        placeholder="Masukkan password"
-                       class="w-full px-4 py-3 pr-11 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none transition" />
+                       class="w-full px-4 py-3 pr-11 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/15 outline-none transition" />
                 <button type="button" @click="showPassword = !showPassword"
-                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none">
+                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-400 hover:text-zinc-700 focus:outline-none">
                     <!-- Icon Mata Terbuka -->
                     <svg x-show="!showPassword" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -52,20 +52,20 @@
         <div class="flex items-center justify-between text-xs">
             <label for="remember_me" class="inline-flex items-center cursor-pointer">
                 <input id="remember_me" type="checkbox" name="remember"
-                       class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-600">
-                <span class="ms-2 text-slate-600 font-medium">Ingat saya</span>
+                       class="rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950">
+                <span class="ms-2 text-zinc-600 font-medium">Ingat saya</span>
             </label>
 
             @if (Route::has('password.request'))
-                <a href="{{ route('password.request') }}" class="font-bold text-indigo-600 hover:text-indigo-700 transition">
+                <a href="{{ route('password.request') }}" class="font-bold text-zinc-900 hover:underline transition">
                     Lupa Password?
                 </a>
             @endif
         </div>
 
-        <!-- Submit Button (Warna Utama Deep Indigo) -->
+        <!-- Submit Button Pill Hitam -->
         <button type="submit" :disabled="submitting"
-                class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold text-sm shadow-md shadow-indigo-600/25 transition flex items-center justify-center space-x-2">
+                class="w-full py-3.5 px-5 rounded-full bg-zinc-950 hover:bg-zinc-800 disabled:bg-zinc-400 text-white font-bold text-sm transition flex items-center justify-center space-x-2">
             <svg x-show="submitting" style="display: none;" class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
@@ -76,9 +76,9 @@
 
     <!-- Link Register -->
     @if (Route::has('register'))
-        <p class="text-center text-xs text-slate-500 mt-6">
+        <p class="text-center text-xs text-zinc-500 mt-6">
             Belum punya akun?
-            <a href="{{ route('register') }}" class="font-bold text-indigo-600 hover:text-indigo-700 transition">
+            <a href="{{ route('register') }}" class="font-bold text-zinc-950 hover:underline transition">
                 Daftar Sekarang
             </a>
         </p>

@@ -16,440 +16,128 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             -webkit-font-smoothing: antialiased;
         }
-        .hero-gradient {
-            background:
-                radial-gradient(circle at 82% 22%, rgba(99, 102, 241, 0.45) 0%, transparent 45%),
-                radial-gradient(circle at 15% 85%, rgba(124, 58, 237, 0.32) 0%, transparent 50%),
-                linear-gradient(135deg, #1e1b4b 0%, #2e1065 52%, #1e1b4b 100%);
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: floatSlow 5s ease-in-out infinite;
-        }
-        .animate-float-delayed {
-            animation: floatSlow 6s ease-in-out 1.5s infinite;
-        }
     </style>
 </head>
-<body class="min-h-screen w-full bg-white text-slate-800 selection:bg-indigo-600 selection:text-white">
+<body class="min-h-screen w-full bg-white text-zinc-950 selection:bg-zinc-950 selection:text-white overflow-x-hidden">
     <x-page-loader />
 
-    <!-- HERO SECTION (Deep Indigo-Violet) -->
-    <div class="hero-gradient w-full text-white relative overflow-hidden">
-
-        <!-- Floating Pill Navbar -->
-        <header class="pt-6 px-4 sm:px-8 lg:px-12 relative z-30">
-            <nav class="w-full max-w-[1440px] mx-auto bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-5 sm:px-7 py-3 flex items-center justify-between shadow-lg">
-                <!-- Logo Komponen Retailify -->
+    <!-- HEADER BERSIH FULL WIDTH -->
+    <header class="w-full bg-white border-b border-zinc-100 sticky top-0 z-30">
+        <nav class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 h-20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-8 lg:gap-10">
                 <a href="/" class="shrink-0">
-                    <x-retailify-logo variant="light" />
+                    <x-retailify-logo variant="dark" />
                 </a>
 
-                <!-- Menu Tengah -->
-                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-indigo-100">
-                    <a href="#fitur" class="hover:text-white transition">Fitur Utama</a>
-                    <a href="#modul" class="hover:text-white transition">Eksplorasi Modul</a>
-                    <a href="#alur" class="hover:text-white transition">Alur Kerja</a>
-                    <a href="#peran" class="hover:text-white transition">Peran &amp; Akses</a>
-                    <a href="#faq" class="hover:text-white transition">FAQ</a>
-                </div>
-
-                <!-- Tombol Aksi Kanan -->
-                <div class="flex items-center space-x-3 shrink-0">
-                    @if (Route::has('login'))
-                        @auth
-                            <a href="{{ url('/dashboard') }}"
-                               class="px-5 py-2 rounded-full bg-indigo-500 hover:bg-indigo-400 text-white text-xs sm:text-sm font-bold tracking-wide transition shadow-md">
-                                BUKA DASHBOARD
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}"
-                               class="hidden sm:inline-block text-sm font-semibold text-indigo-100 hover:text-white px-3 py-1.5 transition">
-                                Masuk
-                            </a>
-                            @if (Route::has('register'))
-                                <a href="{{ route('register') }}"
-                                   class="px-5 py-2 rounded-full bg-indigo-500 hover:bg-indigo-400 text-white text-xs sm:text-sm font-bold tracking-wide transition shadow-md">
-                                    DAFTAR
-                                </a>
-                            @endif
-                        @endauth
-                    @endif
-                </div>
-            </nav>
-        </header>
-
-        <!-- Hero Content -->
-        <section class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-14 pb-24 lg:pt-20 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
-
-            <!-- Kolom Kiri: Headline & CTA -->
-            <div class="lg:col-span-6 space-y-6">
-                <div class="inline-flex items-center space-x-2.5 bg-white/10 border border-white/15 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-indigo-100">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span>Solusi POS &amp; Manajemen Stok Terpadu</span>
-                </div>
-
-                <h1 class="text-4xl sm:text-5xl xl:text-[56px] font-extrabold leading-[1.1] tracking-tight text-white">
-                    Solusi Perangkat Lunak Kasir Modern
-                </h1>
-
-                <p class="text-indigo-200/90 text-base sm:text-lg leading-relaxed max-w-xl">
-                    Sistem Point of Sale cerdas untuk mempercepat transaksi kasir, memotong stok inventori otomatis, dan memantau operasional toko secara real-time.
-                </p>
-
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="{{ auth()->check() ? url('/pos') : (Route::has('register') ? route('register') : route('login')) }}"
-                       class="inline-flex items-center space-x-2 px-7 py-3.5 rounded-full bg-white text-indigo-950 font-extrabold text-xs sm:text-sm tracking-wider uppercase hover:bg-indigo-50 transition shadow-xl">
-                        <span>MULAI SEKARANG</span>
-                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
-                        </svg>
-                    </a>
-
-                    <a href="#alur"
-                       class="inline-flex items-center space-x-3 px-4 py-2.5 rounded-full text-sm font-semibold text-white hover:bg-white/10 transition">
-                        <span class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
-                            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                        </span>
-                        <span>Lihat Cara Kerja</span>
-                    </a>
+                <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-600">
+                    <a href="#fitur" class="hover:text-zinc-950 transition">Fitur Utama</a>
+                    <a href="#modul" class="hover:text-zinc-950 transition">Modul Sistem</a>
+                    <a href="#alur" class="hover:text-zinc-950 transition">Alur Kerja</a>
+                    <a href="#peran" class="hover:text-zinc-950 transition">Peran &amp; Akses</a>
+                    <a href="#faq" class="hover:text-zinc-950 transition">FAQ</a>
                 </div>
             </div>
 
-            <!-- Kolom Kanan: Floating UI Widgets -->
-            <div class="lg:col-span-6 relative">
-                <div class="relative mx-auto max-w-xl">
-
-                    <!-- Card 1: Total Penjualan -->
-                    <div class="animate-float bg-indigo-950/85 backdrop-blur-md border border-white/20 rounded-2xl p-4 w-56 shadow-2xl mb-4 sm:mb-0 sm:relative sm:z-20">
-                        <p class="text-[11px] font-medium text-indigo-200">Total Penjualan</p>
-                        <p class="text-2xl font-extrabold text-white mt-0.5">Rp 2.450K</p>
-                        <div class="flex items-center space-x-1.5 text-[11px] text-emerald-300 mt-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span>Hari Ini (38 Struk)</span>
-                        </div>
-                        <svg class="w-full h-10 mt-2 text-indigo-400" viewBox="0 0 180 40" fill="none">
-                            <path d="M0 32 Q 30 10, 60 25 T 120 15 T 180 8" stroke="currentColor" stroke-width="2.5" fill="none"/>
-                            <path d="M0 32 Q 30 10, 60 25 T 120 15 T 180 8 L 180 40 L 0 40 Z" fill="url(#chartGrad)" opacity="0.35"/>
-                            <defs>
-                                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#818cf8"/>
-                                    <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-
-                    <!-- Card 2: Quick Checkout -->
-                    <div class="animate-float-delayed bg-indigo-400/20 backdrop-blur-md border border-white/25 rounded-2xl p-5 w-full sm:w-72 sm:ml-auto sm:-mt-16 shadow-2xl relative z-10">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold text-white">Quick Checkout</span>
-                            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full text-indigo-100">Tunai / QRIS</span>
-                        </div>
-                        <div class="bg-white/15 border border-white/20 rounded-xl p-3 mb-3">
-                            <p class="text-[10px] text-indigo-200">Total Tagihan</p>
-                            <p class="text-lg font-extrabold text-white">Rp 124.500</p>
-                        </div>
-                        <a href="{{ auth()->check() ? url('/pos') : route('login') }}"
-                           class="block w-full text-center py-2.5 rounded-xl bg-white text-indigo-950 font-extrabold text-xs tracking-wider uppercase hover:bg-indigo-50 transition shadow">
-                            PROSES TRANSAKSI
+            <div class="flex items-center gap-3 shrink-0">
+                @if (Route::has('login'))
+                    @auth
+                        <a href="{{ url('/dashboard') }}"
+                           class="px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs sm:text-sm font-bold transition">
+                            Buka Dashboard
                         </a>
-                    </div>
-
-                    <!-- Card 3: Live Notifications -->
-                    <div class="mt-4 sm:mt-4 sm:ml-24 space-y-2.5 relative z-20">
-                        <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-3.5 py-2.5 flex items-center space-x-3 shadow-lg">
-                            <div class="w-8 h-8 rounded-full bg-emerald-400 text-indigo-950 font-extrabold text-xs flex items-center justify-center shrink-0">
-                                IN
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <span class="inline-block bg-white text-indigo-950 text-[10px] font-extrabold px-2 py-0.5 rounded">+25 pcs</span>
-                                <p class="text-xs text-white truncate mt-0.5">Restock Susu UHT Full Cream</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-3.5 py-2.5 flex items-center space-x-3 shadow-lg sm:translate-x-4">
-                            <div class="w-8 h-8 rounded-full bg-sky-300 text-indigo-950 font-extrabold text-xs flex items-center justify-center shrink-0">
-                                POS
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <span class="inline-block bg-white text-indigo-950 text-[10px] font-extrabold px-2 py-0.5 rounded">Rp 42.000</span>
-                                <p class="text-xs text-white truncate mt-0.5">INV-20261120 &bull; Kasir Utama</p>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+                    @else
+                        <a href="{{ route('login') }}"
+                           class="hidden sm:inline-block text-sm font-semibold text-zinc-700 hover:text-zinc-950 px-3 py-2 transition">
+                            Masuk
+                        </a>
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}"
+                               class="px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs sm:text-sm font-bold transition">
+                                Mulai gratis
+                            </a>
+                        @endif
+                    @endauth
+                @endif
             </div>
+        </nav>
+    </header>
 
-        </section>
-    </div>
+    <!-- HERO SECTION FULL WIDTH -->
+    <section class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 pt-12 pb-16 lg:pt-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-5">
+            <h1 class="text-4xl sm:text-5xl xl:text-[56px] font-extrabold tracking-tight leading-[1.08] text-zinc-950">
+                Kasir dan stok toko lebih rapi dari hari pertama
+            </h1>
 
-    <!-- TRUST BAR / JAMINAN OPERASIONAL -->
-    <section class="w-full border-b border-slate-100 bg-slate-50/70 py-8">
-        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-indigo-600">Real-Time</p>
-                <p class="text-xs font-medium text-slate-500 mt-0.5">Pemotongan Stok Otomatis</p>
-            </div>
-            <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-slate-900">ACID Safe</p>
-                <p class="text-xs font-medium text-slate-500 mt-0.5">Penguncian Transaksi Database</p>
-            </div>
-            <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-slate-900">Multi-Role</p>
-                <p class="text-xs font-medium text-slate-500 mt-0.5">Akses Penuh Admin &amp; Kasir Terkelola</p>
-            </div>
-            <div>
-                <p class="text-xl sm:text-2xl font-extrabold text-emerald-600">Audit Trail</p>
-                <p class="text-xs font-medium text-slate-500 mt-0.5">Log Keluar-Masuk Inventori</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 2: FITUR UTAMA -->
-    <section id="fitur" class="py-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 scroll-mt-10">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="inline-block px-3.5 py-1 rounded-md bg-indigo-50 text-indigo-600 text-xs font-extrabold tracking-widest uppercase">
-                RETAILIFY POS SOFTWARE
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 leading-tight">
-                Tingkatkan Efisiensi Toko dengan Teknologi Terintegrasi
-            </h2>
-            <p class="text-slate-500 text-sm sm:text-base mt-3">
-                Dirancang khusus untuk menyatukan pencatatan kasir dan kontrol stok gudang dalam satu sistem yang akurat.
+            <p class="text-zinc-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Retailify adalah sistem Point of Sale dan manajemen inventori terpadu untuk mempercepat transaksi kasir, memotong stok otomatis, dan memantau operasional toko secara real-time.
             </p>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="p-7 rounded-3xl bg-white border border-slate-200/80 hover:border-indigo-300 hover:shadow-lg transition">
-                <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg mb-5">
-                    01
+            <div class="pt-2">
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="{{ auth()->check() ? url('/pos') : (Route::has('register') ? route('register') : route('login')) }}"
+                       class="px-6 py-3.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-bold transition shrink-0">
+                        Mulai uji coba gratis
+                    </a>
+                    <a href="{{ route('login') }}"
+                       class="px-5 py-3.5 rounded-full border border-zinc-300 hover:border-zinc-950 text-zinc-800 hover:text-zinc-950 text-sm font-semibold transition">
+                        Masuk ke akun
+                    </a>
                 </div>
-                <h3 class="text-lg font-extrabold text-slate-900">Transaksi Kasir Cepat</h3>
-                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                    Pencarian produk instan via nama atau SKU, kalkulasi otomatis total belanja dan kembalian, serta struk transaksi langsung siap pakai.
-                </p>
-            </div>
-
-            <div class="p-7 rounded-3xl bg-white border border-slate-200/80 hover:border-indigo-300 hover:shadow-lg transition">
-                <div class="w-12 h-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center font-extrabold text-lg mb-5">
-                    02
-                </div>
-                <h3 class="text-lg font-extrabold text-slate-900">Sinkronisasi Stok Otomatis</h3>
-                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                    Setiap penjualan otomatis memotong stok produk dan mencatat riwayat keluar-masuk barang untuk mencegah selisih inventori.
-                </p>
-            </div>
-
-            <div class="p-7 rounded-3xl bg-white border border-slate-200/80 hover:border-indigo-300 hover:shadow-lg transition">
-                <div class="w-12 h-12 rounded-2xl bg-indigo-950 text-white flex items-center justify-center font-extrabold text-lg mb-5">
-                    03
-                </div>
-                <h3 class="text-lg font-extrabold text-slate-900">Manajemen Multi-Role</h3>
-                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                    Pendaftaran penuh untuk Admin serta pengelolaan akun Kasir terpusat agar hak akses dan operasional toko tetap terkendali.
+                <p class="text-xs text-zinc-400 mt-3">
+                    Akses penuh untuk pendaftaran akun Admin dan pengelolaan kasir terpusat.
                 </p>
             </div>
         </div>
-    </section>
 
-    <!-- SECTION 3: EKSPLORASI MODUL INTERAKTIF (Sliding Pill Tabs) -->
-    <section id="modul" class="w-full py-16 bg-slate-50 border-y border-slate-200/70 scroll-mt-10"
-             x-data="{
-                activeTab: 'pos',
-                tabs: [
-                    { id: 'pos', label: 'Kasir (POS)' },
-                    { id: 'stok', label: 'Inventori & Restock' },
-                    { id: 'akses', label: 'Role & Keamanan' }
-                ],
-                get activeIndex() {
-                    return this.tabs.findIndex(t => t.id === this.activeTab);
-                }
-             }">
-        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-            <div class="text-center mb-8">
-                <span class="inline-block px-3.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold tracking-widest uppercase">
-                    EKSPLORASI MODUL
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
-                    Fitur Utama di Dalam Sistem
-                </h2>
-            </div>
-
-            <!-- Sliding Pill Tabs -->
-            <div class="flex justify-center mb-8">
-                <div class="relative grid grid-cols-3 p-1.5 bg-slate-200/80 rounded-full w-full max-w-md">
-                    <div class="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(33.333%-4px)] bg-indigo-600 rounded-full shadow transition-transform duration-300 ease-out"
-                         :style="`transform: translateX(${activeIndex * 100}%)`">
-                    </div>
-                    <template x-for="tab in tabs" :key="tab.id">
-                        <button @click="activeTab = tab.id"
-                                :class="activeTab === tab.id ? 'text-white' : 'text-slate-600 hover:text-slate-900'"
-                                class="relative z-10 py-2 text-xs sm:text-sm font-bold text-center rounded-full transition-colors duration-200 focus:outline-none"
-                                x-text="tab.label">
-                        </button>
-                    </template>
-                </div>
-            </div>
-
-            <!-- Card Konten -->
-            <div class="max-w-5xl mx-auto bg-white rounded-3xl p-7 sm:p-10 border border-slate-200/70 shadow-sm min-h-[230px] flex items-center">
-                <div x-show="activeTab === 'pos'"
-                     x-transition:enter="transition ease-out duration-300"
-                     x-transition:enter-start="opacity-0 translate-y-2"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                    <div class="space-y-2.5">
-                        <h3 class="text-xl font-extrabold text-slate-900">Validasi Stok Real-Time Saat Checkout</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Sistem menggunakan penguncian transaksi database untuk memastikan jumlah pembelian tidak pernah melebihi stok yang tersedia.
-                        </p>
-                    </div>
-                    <div class="bg-indigo-50/60 rounded-2xl p-5 border border-indigo-100 space-y-2 text-sm">
-                        <div class="flex justify-between font-semibold"><span>Total Belanja</span><span class="text-indigo-700 font-extrabold">Rp 27.000</span></div>
-                        <div class="flex justify-between text-slate-500"><span>Pembayaran</span><span>Rp 50.000</span></div>
-                        <div class="pt-2 border-t border-indigo-200/60 flex justify-between font-extrabold text-emerald-600"><span>Kembalian</span><span>Rp 23.000</span></div>
-                    </div>
-                </div>
-
-                <div x-show="activeTab === 'stok'"
-                     x-transition:enter="transition ease-out duration-300"
-                     x-transition:enter-start="opacity-0 translate-y-2"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     style="display: none;"
-                     class="w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                    <div class="space-y-2.5">
-                        <h3 class="text-xl font-extrabold text-slate-900">Log Pergerakan Barang Masuk &amp; Keluar</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Setiap restock dari pemasok maupun penjualan kasir terekam otomatis di tabel riwayat stok beserta waktu dan nama operator.
-                        </p>
-                    </div>
-                    <div class="bg-indigo-50/60 rounded-2xl p-5 border border-indigo-100 space-y-2 text-sm">
-                        <div class="flex justify-between"><span>Penjualan POS</span><span class="font-bold text-rose-600">-2 pcs</span></div>
-                        <div class="flex justify-between"><span>Restock Supplier</span><span class="font-bold text-emerald-600">+30 pcs</span></div>
-                    </div>
-                </div>
-
-                <div x-show="activeTab === 'akses'"
-                     x-transition:enter="transition ease-out duration-300"
-                     x-transition:enter-start="opacity-0 translate-y-2"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     style="display: none;"
-                     class="w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                    <div class="space-y-2.5">
-                        <h3 class="text-xl font-extrabold text-slate-900">Pemisahan Hak Akses Admin &amp; Kasir</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Middleware memproteksi rute pengelolaan master data, restock, dan manajemen akun kasir agar hanya dapat diakses oleh Admin.
-                        </p>
-                    </div>
-                    <div class="bg-indigo-50/60 rounded-2xl p-5 border border-indigo-100 space-y-2 text-sm font-bold">
-                        <div class="text-slate-800">Admin &rarr; Master Produk, Pemasok, Restock &amp; Akun Kasir</div>
-                        <div class="text-indigo-700">Kasir &rarr; Halaman Transaksi POS</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: ALUR KERJA 3 LANGKAH -->
-    <section id="alur" class="py-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 scroll-mt-10">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="inline-block px-3.5 py-1 rounded-md bg-indigo-50 text-indigo-600 text-xs font-extrabold tracking-widest uppercase">
-                ALUR OPERASIONAL
-            </span>
-            <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Mulai dalam 3 Langkah Terstruktur</h2>
-            <p class="text-slate-500 text-sm sm:text-base mt-2">
-                Alur kerja terintegrasi mulai dari pendataan produk hingga pelaporan omzet harian.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="relative p-7 rounded-3xl bg-slate-50 border border-slate-200/70">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs mb-4">1</span>
-                <h3 class="text-base font-extrabold text-slate-900">Kelola Master Produk &amp; Kasir</h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                    Admin menginput kategori, SKU produk, harga modal, harga jual, batas stok minimum, serta akun kasir operasional.
-                </p>
-            </div>
-
-            <div class="relative p-7 rounded-3xl bg-slate-50 border border-slate-200/70">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs mb-4">2</span>
-                <h3 class="text-base font-extrabold text-slate-900">Proses Transaksi di POS</h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                    Kasir memilih item belanja pelanggan, memilih metode pembayaran, dan menyelesaikan transaksi dengan perhitungan kembalian otomatis.
-                </p>
-            </div>
-
-            <div class="relative p-7 rounded-3xl bg-slate-50 border border-slate-200/70">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs mb-4">3</span>
-                <h3 class="text-base font-extrabold text-slate-900">Pantau Stok &amp; Laporan</h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                    Stok berkurang secara real-time, peringatan restock muncul otomatis, dan grafik omzet harian langsung tersaji di Dashboard.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4B: PERBANDINGAN OPERASIONAL & SKEMA PERAN -->
-    <section id="peran" class="w-full py-20 bg-slate-50 border-y border-slate-200/70 scroll-mt-10">
-        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
-            <div class="text-center max-w-2xl mx-auto">
-                <span class="inline-block px-3.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold tracking-widest uppercase">
-                    EFISIENSI &amp; HAK AKSES
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
-                    Lebih Tertata Dibanding Pencatatan Manual
-                </h2>
-                <p class="text-slate-500 text-sm sm:text-base mt-2">
-                    Menghindarkan selisih stok akibat catatan terpisah sekaligus membatasi akses perubahan data sensitif.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Kolom Perbandingan -->
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div class="rounded-3xl bg-white p-6 border border-slate-200/80 space-y-3">
-                        <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-extrabold uppercase">Pencatatan Manual</span>
-                        <h3 class="text-base font-extrabold text-slate-900">Rawan Selisih &amp; Lambat</h3>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 pt-1">
-                            <li>&bull; Hitung total dan kembalian manual saat antrean ramai.</li>
-                            <li>&bull; Stok baru dicek setelah barang habis di rak.</li>
-                            <li>&bull; Riwayat restock dan penjualan sulit ditelusuri balik.</li>
-                        </ul>
-                    </div>
-
-                    <div class="rounded-3xl bg-white p-6 border-2 border-indigo-600/30 shadow-sm space-y-3">
-                        <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-extrabold uppercase">Dengan Retailify</span>
-                        <h3 class="text-base font-extrabold text-slate-900">Terukur &amp; Tersinkronisasi</h3>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 pt-1">
-                            <li>&bull; Kalkulasi otomatis, input ribuan rapi, dan struk siap cetak.</li>
-                            <li>&bull; Stok berkurang otomatis saat checkout dan terpantau batas minimum.</li>
-                            <li>&bull; Log stok serta riwayat transaksi tercatat rapi per invoice.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Kolom Skema Peran Admin & Kasir -->
-                <div class="lg:col-span-5 rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/80 flex flex-col justify-between space-y-5">
-                    <div class="space-y-4">
-                        <h3 class="text-lg font-extrabold text-slate-900">Aturan Hak Akses Akun</h3>
-                        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-1">
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Admin (Akses Penuh)</p>
-                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                                Memiliki akses penuh ke Dashboard, Master Produk, Kategori, Supplier, Restock, Laporan, serta penambahan dan pengelolaan akun Kasir.
-                            </p>
+        <!-- Pratinjau Antarmuka POS & Ringkasan Transaksi -->
+        <div class="lg:col-span-6 w-full">
+            <div class="w-full rounded-3xl bg-zinc-100 border border-zinc-200/80 p-5 sm:p-7">
+                <div class="w-full rounded-2xl bg-white border border-zinc-200/90 shadow-sm overflow-hidden">
+                    <div class="px-4 py-3 border-b border-zinc-100 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-zinc-200"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-zinc-200"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-zinc-200"></span>
                         </div>
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Kasir (Operasional POS)</p>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                Akun ditambahkan langsung oleh Admin untuk menjalankan transaksi di halaman Point of Sale secara fokus dan aman.
-                            </p>
+                        <span class="font-mono text-[11px] font-semibold text-zinc-500">Retailify POS • Real-Time</span>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                        <div class="sm:col-span-7 space-y-3">
+                            <div class="rounded-xl bg-zinc-950 text-white p-4 space-y-1">
+                                <p class="text-[11px] uppercase tracking-wider text-zinc-400">Ringkasan Penjualan</p>
+                                <p class="text-2xl font-extrabold">Rp 2.450.000</p>
+                                <p class="text-xs text-zinc-300">38 transaksi • Stok tersinkronisasi</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <div class="rounded-xl bg-zinc-50 border border-zinc-200/70 p-3">
+                                    <p class="text-zinc-500">Restock Masuk</p>
+                                    <p class="text-sm font-extrabold text-zinc-900 mt-0.5">+25 pcs</p>
+                                </div>
+                                <div class="rounded-xl bg-zinc-50 border border-zinc-200/70 p-3">
+                                    <p class="text-zinc-500">Metode Bayar</p>
+                                    <p class="text-sm font-extrabold text-zinc-900 mt-0.5">Tunai &amp; QRIS</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sm:col-span-5 rounded-2xl bg-zinc-50 border border-zinc-200/80 p-4 space-y-3 text-xs">
+                            <div class="flex items-center justify-between border-b border-zinc-200/70 pb-2">
+                                <span class="font-bold text-zinc-900">Keranjang POS</span>
+                                <span class="px-2 py-0.5 rounded-md bg-zinc-900 text-white text-[10px] font-bold">3 item</span>
+                            </div>
+                            <div class="space-y-1.5 text-zinc-600">
+                                <div class="flex justify-between"><span>Subtotal</span><span class="font-semibold text-zinc-900">Rp 124.500</span></div>
+                                <div class="flex justify-between"><span>Bayar</span><span>Rp 150.000</span></div>
+                                <div class="flex justify-between font-extrabold text-zinc-950 pt-1.5 border-t border-zinc-200/70">
+                                    <span>Kembalian</span><span>Rp 25.500</span>
+                                </div>
+                            </div>
+                            <a href="{{ auth()->check() ? url('/pos') : route('login') }}"
+                               class="block w-full text-center py-2 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-[11px] transition">
+                                Buka Kasir
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -457,49 +145,297 @@
         </div>
     </section>
 
-    <!-- SECTION 4C: FAQ SINGKAT -->
-    <section id="faq" class="py-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 scroll-mt-10"
-             x-data="{ openFaq: 1 }">
-        <div class="max-w-3xl mx-auto space-y-8">
-            <div class="text-center">
-                <span class="inline-block px-3.5 py-1 rounded-md bg-indigo-50 text-indigo-600 text-xs font-extrabold tracking-widest uppercase">
-                    PERTANYAAN UMUM
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
-                    Hal yang Sering Ditanyakan
+    <!-- STRIP KEUNGGULAN UTAMA FULL WIDTH -->
+    <section class="w-full border-y border-zinc-100 bg-white py-10">
+        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 font-extrabold text-xs flex items-center justify-center shrink-0">01</div>
+                <div>
+                    <h2 class="text-sm font-bold text-zinc-950">Potong Stok Otomatis</h2>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Stok berkurang real-time setiap transaksi selesai.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 font-extrabold text-xs flex items-center justify-center shrink-0">02</div>
+                <div>
+                    <h2 class="text-sm font-bold text-zinc-950">Transaksi ACID Safe</h2>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Penguncian stok mencegah pembelian melebihi sisa barang.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 font-extrabold text-xs flex items-center justify-center shrink-0">03</div>
+                <div>
+                    <h2 class="text-sm font-bold text-zinc-950">Kontrol Peran Multi-Role</h2>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Pemisahan akses Admin dan Kasir yang jelas dan terkelola.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 font-extrabold text-xs flex items-center justify-center shrink-0">04</div>
+                <div>
+                    <h2 class="text-sm font-bold text-zinc-950">Audit Log Lengkap</h2>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Riwayat barang masuk, keluar, dan invoice tersimpan rapi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: FITUR UTAMA FULL WIDTH -->
+    <section id="fitur" class="w-full py-16 sm:py-20 bg-white scroll-mt-16">
+        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-10">
+            <div class="max-w-3xl space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">
+                    Semua kebutuhan kasir dan stok dalam satu sistem
                 </h2>
+                <p class="text-sm sm:text-base text-zinc-600">
+                    Dirancang agar kasir bekerja cepat saat antrean dan admin mudah mengontrol persediaan barang.
+                </p>
             </div>
 
-            <div class="space-y-3">
-                <div class="rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
-                    <button type="button" @click="openFaq = openFaq === 1 ? null : 1"
-                            class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-extrabold text-slate-900">
-                        <span>Bagaimana alur pendaftaran akun Admin dan Kasir?</span>
-                        <span class="text-indigo-600 text-lg leading-none" x-text="openFaq === 1 ? '&minus;' : '+'"></span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
+                    <span class="inline-block text-xs font-extrabold text-zinc-950 bg-white border border-zinc-200 px-2.5 py-1 rounded-md">Kasir POS</span>
+                    <h3 class="text-lg font-extrabold text-zinc-950">Checkout Cepat &amp; Akurat</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Cari produk lewat nama atau SKU, pilih metode Tunai maupun QRIS, hitung kembalian otomatis, dan cetak struk.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
+                    <span class="inline-block text-xs font-extrabold text-zinc-950 bg-white border border-zinc-200 px-2.5 py-1 rounded-md">Inventori</span>
+                    <h3 class="text-lg font-extrabold text-zinc-950">Sinkronisasi Stok Otomatis</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Setiap penjualan otomatis mengurangi stok dan mencatat mutasi keluar-masuk barang beserta operatornya.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
+                    <span class="inline-block text-xs font-extrabold text-zinc-950 bg-white border border-zinc-200 px-2.5 py-1 rounded-md">Akses &amp; Peran</span>
+                    <h3 class="text-lg font-extrabold text-zinc-950">Manajemen Admin &amp; Kasir</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Admin mengelola master produk, supplier, restock, dan akun kasir, sementara kasir fokus pada transaksi harian.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: EKSPLORASI MODUL FULL WIDTH -->
+    <section id="modul" class="w-full py-16 sm:py-20 bg-zinc-950 text-white scroll-mt-16"
+             x-data="{ activeTab: 'pos' }">
+        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="max-w-2xl space-y-2">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                        Penjualan yang lebih tertata dimulai di sini
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-400">
+                        Jelajahi modul utama Retailify untuk kasir, pencatatan stok, dan pengaturan hak akses.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" @click="activeTab = 'pos'"
+                            :class="activeTab === 'pos' ? 'bg-white text-zinc-950' : 'bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600'"
+                            class="px-4 py-2 rounded-full text-xs font-bold transition">
+                        Kasir (POS)
                     </button>
-                    <div x-show="openFaq === 1" class="px-6 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <button type="button" @click="activeTab = 'stok'"
+                            :class="activeTab === 'stok' ? 'bg-white text-zinc-950' : 'bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600'"
+                            class="px-4 py-2 rounded-full text-xs font-bold transition">
+                        Inventori &amp; Restock
+                    </button>
+                    <button type="button" @click="activeTab = 'akses'"
+                            :class="activeTab === 'akses' ? 'bg-white text-zinc-950' : 'bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600'"
+                            class="px-4 py-2 rounded-full text-xs font-bold transition">
+                        Role &amp; Keamanan
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div @click="activeTab = 'pos'"
+                     :class="activeTab === 'pos' ? 'border-white/40 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'"
+                     class="rounded-2xl border p-6 flex flex-col justify-between space-y-6 cursor-pointer transition">
+                    <div class="rounded-xl bg-white text-zinc-950 p-4 space-y-2 text-xs">
+                        <div class="flex justify-between font-bold"><span>Total Belanja</span><span>Rp 27.000</span></div>
+                        <div class="flex justify-between text-zinc-500"><span>Pembayaran</span><span>Rp 50.000</span></div>
+                        <div class="flex justify-between font-extrabold pt-1.5 border-t border-zinc-200"><span>Kembalian</span><span>Rp 23.000</span></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-lg font-extrabold text-white">Validasi stok saat checkout</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            Penguncian transaksi database memastikan jumlah pembelian tidak pernah melampaui stok tersedia.
+                        </p>
+                    </div>
+                </div>
+
+                <div @click="activeTab = 'stok'"
+                     :class="activeTab === 'stok' ? 'border-white/40 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'"
+                     class="rounded-2xl border p-6 flex flex-col justify-between space-y-6 cursor-pointer transition">
+                    <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-zinc-400">Penjualan POS</span>
+                            <span class="font-bold text-white">-2 pcs</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-zinc-800">
+                            <span class="text-zinc-400">Restock Supplier</span>
+                            <span class="font-bold text-white">+30 pcs</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-lg font-extrabold text-white">Log barang masuk &amp; keluar</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            Setiap restock pemasok maupun transaksi POS tercatat otomatis lengkap dengan waktu dan operator.
+                        </p>
+                    </div>
+                </div>
+
+                <div @click="activeTab = 'akses'"
+                     :class="activeTab === 'akses' ? 'border-white/40 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'"
+                     class="rounded-2xl border p-6 flex flex-col justify-between space-y-6 cursor-pointer transition">
+                    <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 flex flex-col items-center justify-center text-center py-5">
+                        <span class="text-2xl font-extrabold text-white">2 Peran</span>
+                        <span class="text-xs text-zinc-400 mt-1">Admin (Penuh) &amp; Kasir (POS)</span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 class="text-lg font-extrabold text-white">Pemisahan hak akses aman</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            Middleware membatasi master data, restock, dan akun kasir pada Admin agar operasional tetap terkendali.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: ALUR KERJA 3 LANGKAH FULL WIDTH -->
+    <section id="alur" class="w-full py-16 sm:py-20 bg-white scroll-mt-16">
+        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-10">
+            <div class="max-w-3xl space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">
+                    Mulai operasional dalam 3 langkah
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-600">
+                    Alur kerja sederhana dari input katalog produk hingga pemantauan transaksi harian.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
+                    <span class="text-xs font-extrabold text-zinc-400">LANGKAH 1</span>
+                    <h3 class="text-base font-extrabold text-zinc-950">Kelola Master Produk &amp; Kasir</h3>
+                    <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                        Admin menambahkan kategori, SKU, harga modal &amp; jual, batas stok minimum, serta akun kasir.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
+                    <span class="text-xs font-extrabold text-zinc-400">LANGKAH 2</span>
+                    <h3 class="text-base font-extrabold text-zinc-950">Proses Transaksi di POS</h3>
+                    <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                        Kasir memilih item belanja pelanggan, memilih metode bayar, dan mencetak struk secara instan.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
+                    <span class="text-xs font-extrabold text-zinc-400">LANGKAH 3</span>
+                    <h3 class="text-base font-extrabold text-zinc-950">Pantau Stok &amp; Laporan</h3>
+                    <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                        Stok berkurang otomatis, notifikasi stok minimum terpantau, dan rekap penjualan tampil di dashboard.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4B: BLOK METRIK & PERBANDINGAN FULL WIDTH -->
+    <section id="peran" class="w-full py-16 sm:py-20 bg-white border-t border-zinc-100 scroll-mt-16">
+        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-10">
+            <div class="max-w-3xl space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">
+                    Lebih tertata dibanding catatan manual
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-600">
+                    Mengurangi selisih stok akibat pencatatan terpisah serta menjaga batas hak akses pengguna.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <div class="rounded-2xl bg-zinc-100 p-7 sm:p-8 space-y-2">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-zinc-950">Otomatis &amp; Real-Time</p>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Setiap checkout langsung memotong stok produk dan mencatat mutasi tanpa rekap ulang manual.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-zinc-100 p-7 sm:p-8 space-y-2">
+                    <p class="text-2xl sm:text-3xl font-extrabold text-zinc-950">Admin &amp; Kasir Terpisah</p>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Pendaftaran akun penuh diperuntukkan bagi Admin, sedangkan akun Kasir dibuat oleh Admin untuk transaksi POS.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <div class="rounded-2xl border border-zinc-200 p-6 space-y-2.5">
+                    <h3 class="text-base font-extrabold text-zinc-950">Tanpa Retailify (Manual)</h3>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-600">
+                        <li>• Hitung total dan kembalian berisiko keliru saat antrean padat.</li>
+                        <li>• Selisih stok baru disadari saat barang habis di rak.</li>
+                        <li>• Riwayat restock dan penjualan sulit dicocokkan kembali.</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl border border-zinc-950 p-6 space-y-2.5">
+                    <h3 class="text-base font-extrabold text-zinc-950">Dengan Retailify</h3>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-700">
+                        <li>• Kalkulasi otomatis, input nominal rapi, dan struk siap cetak.</li>
+                        <li>• Stok tersinkronisasi otomatis dengan log keluar-masuk barang.</li>
+                        <li>• Setiap invoice dan aktivitas tercatat jelas per transaksi.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4C: FAQ FULL WIDTH -->
+    <section id="faq" class="w-full py-16 sm:py-20 bg-white border-t border-zinc-100 scroll-mt-16"
+             x-data="{ openFaq: 1 }">
+        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
+                Pertanyaan yang sering diajukan
+            </h2>
+
+            <div class="rounded-2xl border border-zinc-200 divide-y divide-zinc-200 overflow-hidden">
+                <div>
+                    <button type="button" @click="openFaq = openFaq === 1 ? null : 1"
+                            class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-bold text-zinc-950">
+                        <span>Bagaimana alur pendaftaran akun Admin dan Kasir?</span>
+                        <span class="text-zinc-500 text-lg" x-text="openFaq === 1 ? '−' : '+'"></span>
+                    </button>
+                    <div x-show="openFaq === 1" class="px-6 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed">
                         Pendaftaran akun penuh diperuntukkan bagi Admin, sedangkan akun Kasir dibuat dan dikelola langsung oleh Admin agar kontrol akses toko tetap terjaga.
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
+                <div>
                     <button type="button" @click="openFaq = openFaq === 2 ? null : 2"
-                            class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-extrabold text-slate-900">
+                            class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-bold text-zinc-950">
                         <span>Apakah stok produk langsung berkurang setelah kasir checkout?</span>
-                        <span class="text-indigo-600 text-lg leading-none" x-text="openFaq === 2 ? '&minus;' : '+'"></span>
+                        <span class="text-zinc-500 text-lg" x-text="openFaq === 2 ? '−' : '+'"></span>
                     </button>
-                    <div x-show="openFaq === 2" style="display: none;" class="px-6 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Ya. Setiap transaksi yang berhasil diproses akan memotong stok produk secara otomatis dan mencatat mutasinya ke dalam log inventori.
+                    <div x-show="openFaq === 2" style="display: none;" class="px-6 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                        Ya. Setiap transaksi yang berhasil diproses memotong stok produk secara otomatis dan mencatat mutasinya ke log inventori.
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
+                <div>
                     <button type="button" @click="openFaq = openFaq === 3 ? null : 3"
-                            class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-extrabold text-slate-900">
+                            class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-bold text-zinc-950">
                         <span>Metode pembayaran apa saja yang tersedia di kasir POS?</span>
-                        <span class="text-indigo-600 text-lg leading-none" x-text="openFaq === 3 ? '&minus;' : '+'"></span>
+                        <span class="text-zinc-500 text-lg" x-text="openFaq === 3 ? '−' : '+'"></span>
                     </button>
-                    <div x-show="openFaq === 3" style="display: none;" class="px-6 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <div x-show="openFaq === 3" style="display: none;" class="px-6 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed">
                         Kasir mendukung pembayaran Tunai (dengan hitung kembalian otomatis) dan QRIS, lengkap dengan tampilan struk transaksi yang bisa dicetak.
                     </div>
                 </div>
@@ -507,72 +443,71 @@
         </div>
     </section>
 
-    <!-- SECTION 5: CLOSING CTA BANNER -->
-    <section class="pb-20 px-4 sm:px-8 lg:px-12 w-full max-w-[1440px] mx-auto">
-        <div class="hero-gradient rounded-3xl p-8 sm:p-14 text-center text-white shadow-2xl relative overflow-hidden">
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight max-w-2xl mx-auto leading-tight">
-                Siap Mengoptimalkan Operasional Kasir &amp; Inventori Toko Anda?
-            </h2>
-            <p class="text-indigo-200 text-sm sm:text-base max-w-xl mx-auto mt-4">
-                Masuk menggunakan akun Admin atau Kasir untuk mulai mencoba simulasi Point of Sale dan sinkronisasi stok Retailify.
-            </p>
-            <div class="mt-8 flex flex-wrap justify-center gap-4">
+    <!-- CLOSING CTA FULL WIDTH -->
+    <section class="w-full py-16 bg-zinc-100 border-t border-zinc-200/80">
+        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-1.5">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
+                    Siap mencoba Retailify untuk operasional toko Anda?
+                </h2>
+                <p class="text-sm text-zinc-600">
+                    Masuk ke sistem untuk mengelola produk, memantau stok, dan menjalankan transaksi kasir.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
                 <a href="{{ route('login') }}"
-                   class="inline-flex items-center space-x-2 px-8 py-3.5 rounded-full bg-white text-indigo-950 font-extrabold text-xs sm:text-sm tracking-wider uppercase hover:bg-indigo-50 transition shadow-lg">
-                    <span>MASUK KE APLIKASI</span>
-                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
-                    </svg>
+                   class="px-6 py-3 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs sm:text-sm font-bold transition">
+                    Masuk ke Aplikasi
                 </a>
                 @if (Route::has('register'))
                     <a href="{{ route('register') }}"
-                       class="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm tracking-wider uppercase transition">
-                        DAFTAR AKUN ADMIN
+                       class="px-6 py-3 rounded-full bg-white hover:bg-zinc-50 border border-zinc-300 text-zinc-900 text-xs sm:text-sm font-bold transition">
+                        Daftar Akun Admin
                     </a>
                 @endif
             </div>
         </div>
     </section>
 
-    <!-- FOOTER PROFESIONAL -->
-    <footer class="w-full bg-slate-50 border-t border-slate-200/80 pt-12 pb-8">
-        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-200/80">
-                <div class="md:col-span-5 space-y-3">
+    <!-- FOOTER BERSIH FULL WIDTH -->
+    <footer class="w-full bg-white border-t border-zinc-200 pt-14 pb-10">
+        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-zinc-200">
+                <div class="lg:col-span-4 space-y-3">
                     <x-retailify-logo variant="dark" />
-                    <p class="text-xs text-slate-500 leading-relaxed max-w-sm">
-                        Sistem Point of Sale (POS) dan Manajemen Inventori terintegrasi yang dirancang untuk mempercepat transaksi ritel dan menjaga akurasi stok gudang.
+                    <p class="text-xs text-zinc-500 leading-relaxed max-w-sm">
+                        Sistem Point of Sale &amp; Manajemen Inventori terintegrasi untuk transaksi ritel yang cepat dan akurat.
                     </p>
                 </div>
 
-                <div class="md:col-span-3 space-y-2.5 text-xs">
-                    <p class="font-extrabold text-slate-900 uppercase tracking-wider">Navigasi</p>
-                    <ul class="space-y-2 text-slate-500">
-                        <li><a href="#fitur" class="hover:text-indigo-600 transition">Fitur Utama</a></li>
-                        <li><a href="#modul" class="hover:text-indigo-600 transition">Eksplorasi Modul</a></li>
-                        <li><a href="#alur" class="hover:text-indigo-600 transition">Alur Operasional</a></li>
-                        <li><a href="#peran" class="hover:text-indigo-600 transition">Peran &amp; Akses</a></li>
-                        <li><a href="#faq" class="hover:text-indigo-600 transition">FAQ</a></li>
+                <div class="lg:col-span-4 space-y-2.5 text-xs">
+                    <p class="font-bold text-zinc-950">Navigasi</p>
+                    <ul class="space-y-2 text-zinc-600">
+                        <li><a href="#fitur" class="hover:text-zinc-950 transition">Fitur Utama</a></li>
+                        <li><a href="#modul" class="hover:text-zinc-950 transition">Modul Sistem</a></li>
+                        <li><a href="#alur" class="hover:text-zinc-950 transition">Alur Kerja</a></li>
+                        <li><a href="#peran" class="hover:text-zinc-950 transition">Peran &amp; Akses</a></li>
+                        <li><a href="#faq" class="hover:text-zinc-950 transition">FAQ</a></li>
                     </ul>
                 </div>
 
-                <div class="md:col-span-4 space-y-2.5 text-xs">
-                    <p class="font-extrabold text-slate-900 uppercase tracking-wider">Akses Sistem</p>
-                    <ul class="space-y-2 text-slate-500">
-                        <li><a href="{{ route('login') }}" class="hover:text-indigo-600 transition">Masuk Kasir / Admin</a></li>
+                <div class="lg:col-span-4 space-y-2.5 text-xs">
+                    <p class="font-bold text-zinc-950">Akses Sistem</p>
+                    <ul class="space-y-2 text-zinc-600">
+                        <li><a href="{{ route('login') }}" class="hover:text-zinc-950 transition">Masuk Kasir / Admin</a></li>
                         @if (Route::has('register'))
-                            <li><a href="{{ route('register') }}" class="hover:text-indigo-600 transition">Registrasi Akun Admin</a></li>
+                            <li><a href="{{ route('register') }}" class="hover:text-zinc-950 transition">Registrasi Akun Admin</a></li>
                         @endif
+                        <li><a href="{{ url('/pos') }}" class="hover:text-zinc-950 transition">Halaman Kasir POS</a></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-400 gap-3">
                 <p>&copy; 2026 <strong>Retailify</strong>. Hak Cipta Dilindungi.</p>
                 <p>Proyek Rekayasa Perangkat Lunak &mdash; Smart POS &amp; Inventory System</p>
             </div>
         </div>
     </footer>
-
 </body>
 </html>
