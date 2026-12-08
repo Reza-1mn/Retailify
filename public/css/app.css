@@ -55,14 +55,26 @@ main .max-w-6xl {
 }
 
 /* =========================================================
-   PRINT STRUK POS
+   2. PRINT STYLING (app.css)
    ========================================================= */
+
 @media print {
     @page {
+        size: auto;
         margin: 8mm;
     }
 
+    html,
     body,
+    #pos-wrapper,
+    main {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        position: static !important;
+        background: #ffffff !important;
+    }
+
     body * {
         visibility: hidden !important;
     }
@@ -74,33 +86,32 @@ main .max-w-6xl {
 
     #pos-print-root {
         display: block !important;
-        position: fixed !important;
+        position: absolute !important;
         inset: 0 !important;
         width: 100% !important;
         height: auto !important;
-        margin: 0 !important;
         padding: 0 !important;
+        margin: 0 !important;
         background: #ffffff !important;
-        color: #000000 !important;
         overflow: visible !important;
-        z-index: 99999 !important;
     }
 
     #pos-receipt-card {
-        display: block !important;
-        visibility: visible !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
-        padding: 8px !important;
-        background: #ffffff !important;
-        color: #000000 !important;
         box-shadow: none !important;
-        border: none !important;
+        border: 1px solid #e2e8f0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 
-    .no-print,
-    button {
+    #pos-receipt-items {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .no-print {
         display: none !important;
     }
 }
