@@ -16,7 +16,7 @@
             document.documentElement.setAttribute('data-accent', accent);
         })();
     </script>
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,6 @@
     <link rel="stylesheet" href="{{ asset('css/themes.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dark-mode.css') }}">
     <link rel="stylesheet" href="{{ asset('css/ui.css') }}">
-
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased transition-colors duration-200"
       x-data="{
@@ -97,7 +96,7 @@
     <x-page-loader />
 
     <div class="min-h-screen lg:h-screen lg:overflow-hidden flex bg-slate-50">
-        
+
         <!-- Overlay Gelap untuk Layar Mobile -->
         <div x-show="sidebarOpen" @click="sidebarOpen = false" style="display: none;"
              class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden transition-opacity"></div>
@@ -108,22 +107,22 @@
                    sidebarDesktop ? 'lg:w-60 lg:translate-x-0' : 'lg:w-0 lg:overflow-hidden lg:border-r-0'
                ]"
                class="app-sidebar fixed inset-y-0 left-0 z-40 w-60 bg-white border-r border-slate-200/80 flex flex-col justify-between transition-all duration-200 ease-in-out lg:static lg:h-screen shrink-0">
-            
+
             <div class="w-60">
-               <!-- Logo Brand + Tombol Hide Sidebar -->
-                <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100">
-                    <a href="{{ route('dashboard') }}">
-                        <x-retailify-logo />
+                <!-- Logo Brand + Tombol Hide Sidebar -->
+                <div class="h-16 px-4 flex items-center justify-between border-b border-slate-100">
+                    <a href="{{ route('dashboard') }}" class="shrink-0">
+                        <x-retailify-logo variant="dark" />
                     </a>
 
                     <button @click="toggleDesktopSidebar()" title="Sembunyikan Sidebar"
-                            class="hidden lg:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition">
+                            class="hidden lg:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
                         </svg>
                     </button>
 
-                    <button @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600">
+                    <button @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                         </svg>
@@ -254,7 +253,7 @@
 
                 <!-- KONTROL KANAN: Night Mode, Customizer Warna, dan Profil User -->
                 <div class="flex items-center space-x-2 sm:space-x-3">
-                    
+
                     <!-- Tombol Night Mode (Bulan / Matahari) -->
                     <button @click="toggleDarkMode($event)"
                             :title="darkMode ? 'Beralih ke Light Mode' : 'Beralih ke Night Mode'"

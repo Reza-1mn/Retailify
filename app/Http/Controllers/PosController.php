@@ -100,12 +100,11 @@ class PosController extends Controller
                     $resolvedStoreId = $storeId ?? $item['product']->store_id ?? $request->user()->store_id;
 
                     TransactionDetail::create([
-                        'store_id' => $resolvedStoreId,
                         'transaction_id' => $transaction->id,
                         'product_id' => $item['product']->id,
                         'qty' => $item['qty'],
                         'price' => $item['price'],
-                        'subtotal' => $item['subtotal'],
+                        'subtotal' => $subtotal = $item['subtotal'],
                     ]);
 
                     // Kurangi stok produk

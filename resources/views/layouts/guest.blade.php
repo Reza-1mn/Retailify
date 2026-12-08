@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'Retailify') }}</title>
-  
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -23,111 +22,88 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             -webkit-font-smoothing: antialiased;
         }
-        .brand-panel-gradient {
-            background: radial-gradient(circle at 85% 20%, #4f46e5 0%, #2e1065 55%, #1e1b4b 100%);
-        }
         @keyframes formEnter {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-form-enter {
-            animation: formEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: formEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-white text-zinc-950 antialiased">
     <x-page-loader />
-    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2 p-3 sm:p-4 bg-slate-50">
-        
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white">
+
         <!-- SISI KIRI: Logo Retailify & Form Autentikasi -->
-        <div class="bg-white rounded-3xl lg:rounded-r-none flex flex-col justify-between p-6 sm:p-10 lg:p-14">
+        <div class="bg-white flex flex-col justify-between px-6 py-6 sm:px-10 lg:px-14 xl:px-16">
             <!-- Header Logo -->
-            <div>
-                <a href="/">
+            <div class="flex items-center justify-between">
+                <a href="/" class="inline-flex items-center">
                     <x-retailify-logo variant="dark" />
+                </a>
+                <a href="/" class="text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition lg:hidden">
+                    Beranda
                 </a>
             </div>
 
             <!-- Wadah Form Utama -->
-            <div class="w-full max-w-md mx-auto my-6 animate-form-enter">
+            <div class="w-full max-w-md mx-auto my-8 animate-form-enter">
                 {{ $slot }}
             </div>
 
             <!-- Footer Kiri -->
-            <div class="flex items-center justify-between text-xs text-slate-400">
+            <div class="flex items-center justify-between text-xs text-zinc-400 border-t border-zinc-100 pt-4">
                 <span>&copy; 2026 Retailify POS</span>
-                <a href="/" class="hover:text-indigo-600 font-medium transition">&larr; Kembali ke Beranda</a>
+                <a href="/" class="hover:text-zinc-950 font-medium transition">&larr; Kembali ke Beranda</a>
             </div>
         </div>
 
-        <!-- SISI KANAN: Panel Brand Deep Indigo-Violet -->
-        <div class="hidden lg:flex brand-panel-gradient rounded-3xl text-white p-12 flex-col justify-center relative overflow-hidden"
+        <!-- SISI KANAN: Blok Editorial Bersih & Ringkas -->
+        <div class="hidden lg:flex bg-zinc-100 border-l border-zinc-200/80 text-zinc-950 px-12 xl:px-16 py-12 flex-col justify-between"
              style="view-transition-name: auth-brand-panel;">
-            <div class="max-w-lg mx-auto w-full space-y-8 relative z-10">
-                <div class="space-y-3">
-                    <h2 class="text-3xl xl:text-4xl font-extrabold leading-tight tracking-tight">
-                        Kelola transaksi kasir dan stok toko dalam satu layar.
-                    </h2>
-                    <p class="text-indigo-200 text-sm leading-relaxed">
-                        Masuk menggunakan akun Admin atau Kasir untuk memproses penjualan, memantau sisa stok, dan mencatat barang masuk secara real-time.
-                    </p>
-                </div>
+            <div class="flex items-center justify-between text-xs font-medium text-zinc-500">
+                <span>Point of Sale &amp; Inventori</span>
+                <span>Multi-Toko &bull; Multi-Peran</span>
+            </div>
 
-                <!-- Mockup Dashboard Preview Card -->
-                <div class="bg-white text-slate-800 rounded-2xl p-5 shadow-2xl border border-white/15 space-y-4">
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="bg-indigo-600 text-white p-3.5 rounded-xl">
-                            <p class="text-[10px] text-indigo-200 font-medium">Total Penjualan</p>
-                            <p class="text-base font-extrabold mt-1">Rp 2.450K</p>
-                            <span class="inline-block mt-1.5 text-[9px] bg-white/20 px-1.5 py-0.5 rounded font-bold">+14% Hari Ini</span>
-                        </div>
-                        <div class="bg-slate-50 border border-slate-100 p-3.5 rounded-xl">
-                            <p class="text-[10px] text-slate-400 font-medium">Total Transaksi</p>
-                            <p class="text-base font-extrabold text-slate-900 mt-1">38 Struk</p>
-                            <svg class="w-full h-5 mt-1 text-indigo-500" viewBox="0 0 100 25" fill="none">
-                                <path d="M0 20 Q 25 5, 50 15 T 100 4" stroke="currentColor" stroke-width="2" fill="none"/>
-                            </svg>
-                        </div>
-                        <div class="bg-slate-50 border border-slate-100 p-3.5 rounded-xl">
-                            <p class="text-[10px] text-slate-400 font-medium">Stok Terjual</p>
-                            <p class="text-base font-extrabold text-slate-900 mt-1">142 Unit</p>
-                            <span class="inline-block mt-1.5 text-[9px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">Tersinkron</span>
-                        </div>
+            <div class="max-w-lg w-full space-y-6">
+                <h2 class="text-3xl xl:text-4xl font-extrabold leading-[1.12] tracking-tight text-zinc-950">
+                    Kelola transaksi kasir dan stok toko dalam satu ruang kerja.
+                </h2>
+
+                <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                    Masuk untuk menjalankan kasir harian, memperbarui stok barang, dan memantau riwayat transaksi secara langsung.
+                </p>
+
+                <div class="space-y-3 pt-2 border-t border-zinc-200/90 text-xs sm:text-sm text-zinc-700">
+                    <div class="flex items-center justify-between py-1.5 border-b border-zinc-200/70">
+                        <span class="font-semibold text-zinc-900">Kasir POS</span>
+                        <span class="text-zinc-500">Tunai, QRIS &amp; cetak struk</span>
                     </div>
-
-                    <div class="border border-slate-100 rounded-xl overflow-hidden">
-                        <div class="bg-slate-50 px-3.5 py-2 border-b border-slate-100 flex justify-between items-center">
-                            <span class="text-[11px] font-bold text-slate-700">Transaksi Kasir Terbaru</span>
-                            <span class="text-[10px] text-indigo-600 font-semibold">Live POS</span>
-                        </div>
-                        <div class="divide-y divide-slate-100 text-xs">
-                            <div class="px-3.5 py-2.5 flex items-center justify-between">
-                                <div>
-                                    <p class="font-bold text-slate-800">INV-20261120-A81K</p>
-                                    <p class="text-[10px] text-slate-400">Susu UHT Full Cream (x2)</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="font-bold text-slate-900">Rp 13.000</p>
-                                    <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Lunas</span>
-                                </div>
-                            </div>
-                            <div class="px-3.5 py-2.5 flex items-center justify-between">
-                                <div>
-                                    <p class="font-bold text-slate-800">INV-20261120-B19P</p>
-                                    <p class="text-[10px] text-slate-400">Roti Tawar Kupas (x1)</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="font-bold text-slate-900">Rp 14.000</p>
-                                    <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Lunas</span>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="flex items-center justify-between py-1.5 border-b border-zinc-200/70">
+                        <span class="font-semibold text-zinc-900">Stok &amp; Log</span>
+                        <span class="text-zinc-500">Potong otomatis saat checkout</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1.5">
+                        <span class="font-semibold text-zinc-900">Hak Akses</span>
+                        <span class="text-zinc-500">Admin penuh &amp; kasir operasional</span>
                     </div>
                 </div>
+
+                <div class="pt-2 flex items-center gap-3">
+                    <a href="/"
+                       class="px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition">
+                        Lihat Ringkasan Fitur
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-xs text-zinc-500">
+                Struktur terpisah untuk akun Admin dan akun Kasir toko.
             </div>
         </div>
 
     </div>
-
 </body>
 </html>
