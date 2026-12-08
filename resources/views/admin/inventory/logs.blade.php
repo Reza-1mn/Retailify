@@ -1,162 +1,177 @@
 <x-app-layout>
     <div class="min-h-screen bg-slate-50/70 pb-12">
+        {{-- Header Bar --}}
         <div class="bg-white border-b border-slate-200/80">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-sky-200">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
+                    <div>
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-1">
+                            <span>Inventori</span>
+                            <span>/</span>
+                            <span class="text-slate-700 font-semibold">Riwayat Pergerakan Stok</span>
                         </div>
-                        <div>
-                            <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-0.5">
-                                <span>Manajemen Toko</span>
-                                <span>/</span>
-                                <span class="text-sky-600">Inventori</span>
-                            </div>
-                            <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Riwayat Pergerakan Stok</h1>
-                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Riwayat Pergerakan Stok</h1>
                     </div>
 
                     <a href="{{ route('admin.inventory.restock') }}"
-                       class="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm shadow-indigo-200 transition-all duration-150">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                        Restock / Penyesuaian
+                       class="btn-primary-theme inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>Restock / Penyesuaian</span>
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-5">
             @php
                 $incomingCount = $logs->where('type', 'in')->count();
                 $outgoingCount = $logs->where('type', 'out')->count();
             @endphp
 
+            {{-- Ringkasan Metrik --}}
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex items-center justify-between">
+                <div class="bg-white rounded-xl border border-slate-200/90 px-5 py-4 shadow-2xs flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Riwayat</p>
-                        <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ $logs->total() }}</p>
+                        <p class="text-xs font-semibold text-slate-500">Total Catatan Mutasi</p>
+                        <p class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">{{ number_format($logs->total(), 0, ',', '.') }}</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">Semua Periode</span>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex items-center justify-between">
+
+                <div class="bg-white rounded-xl border border-slate-200/90 px-5 py-4 shadow-2xs flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Halaman Saat Ini</p>
-                        <p class="text-3xl font-extrabold text-emerald-600 mt-1">{{ $incomingCount }}</p>
+                        <p class="text-xs font-semibold text-slate-500">Mutasi Masuk (Halaman Ini)</p>
+                        <p class="text-2xl font-extrabold text-emerald-700 mt-1 tabular-nums">+{{ $incomingCount }}</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] font-bold">Stok Bertambah</span>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex items-center justify-between">
+
+                <div class="bg-white rounded-xl border border-slate-200/90 px-5 py-4 shadow-2xs flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mutasi Keluar</p>
-                        <p class="text-3xl font-extrabold text-rose-600 mt-1">{{ $outgoingCount }}</p>
+                        <p class="text-xs font-semibold text-slate-500">Mutasi Keluar (Halaman Ini)</p>
+                        <p class="text-2xl font-extrabold text-rose-700 mt-1 tabular-nums">-{{ $outgoingCount }}</p>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4m-2 0l8-8m-8 8l8 8"/></svg>
-                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200/70 text-[11px] font-bold">Stok Berkurang</span>
                 </div>
             </div>
 
-            <form method="GET" action="{{ route('admin.inventory.logs') }}"
-                  class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex flex-col md:flex-row md:items-end gap-4">
-                <div class="flex-1">
-                    <label class="block text-xs font-bold text-slate-600 mb-2">Jenis Mutasi</label>
-                    <select name="type" class="w-full rounded-xl border-slate-200 bg-slate-50 text-sm focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white">
-                        <option value="">Semua Mutasi</option>
-                        <option value="in" @selected(request('type') === 'in')>Masuk (IN)</option>
-                        <option value="out" @selected(request('type') === 'out')>Keluar (OUT)</option>
-                    </select>
-                </div>
-                <div class="flex-[1.5]">
-                    <label class="block text-xs font-bold text-slate-600 mb-2">Produk</label>
-                    <select name="product_id" class="w-full rounded-xl border-slate-200 bg-slate-50 text-sm focus:border-indigo-500 focus:ring-indigo-500 focus:bg-white">
-                        <option value="">Semua Produk</option>
-                        @foreach($products as $product)
-                            <option value="{{ $product->id }}" @selected(request('product_id') == $product->id)>{{ $product->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="flex gap-2">
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-600 rounded-xl text-xs font-bold transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-                        Filter
-                    </button>
-                    <a href="{{ route('admin.inventory.logs') }}" class="inline-flex items-center justify-center px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition">
-                        Reset
-                    </a>
-                </div>
-            </form>
+            {{-- Kontainer Tabel & Filter Menyatu ala Shopify --}}
+            <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
+                {{-- Filter Bar --}}
+                <form method="GET" action="{{ route('admin.inventory.logs') }}"
+                      class="p-4 border-b border-slate-200/80 bg-slate-50/50 flex flex-col lg:flex-row lg:items-center gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Jenis Mutasi</label>
+                            <select name="type" class="restock-input w-full rounded-xl bg-white text-xs sm:text-sm text-slate-800 py-2 px-3">
+                                <option value="">Semua Mutasi</option>
+                                <option value="in" @selected(request('type') === 'in')>Masuk (+IN)</option>
+                                <option value="out" @selected(request('type') === 'out')>Keluar (-OUT)</option>
+                            </select>
+                        </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Produk</label>
+                            <select name="product_id" class="restock-input w-full rounded-xl bg-white text-xs sm:text-sm text-slate-800 py-2 px-3">
+                                <option value="">Semua Produk</option>
+                                @foreach($products as $product)
+                                    <option value="{{ $product->id }}" @selected(request('product_id') == $product->id)>
+                                        {{ $product->name }} ({{ $product->sku }})
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 lg:self-end">
+                        <button type="submit"
+                                class="btn-primary-theme inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                            </svg>
+                            <span>Terapkan</span>
+                        </button>
+                        <a href="{{ route('admin.inventory.logs') }}"
+                           class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition">
+                            Reset
+                        </a>
+                    </div>
+                </form>
+
+                {{-- Tabel Riwayat --}}
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200/80 text-xs font-bold uppercase tracking-wider text-slate-500">
-                                <th class="py-4 px-6">Waktu</th>
-                                <th class="py-4 px-6">Produk</th>
-                                <th class="py-4 px-6">Jenis</th>
-                                <th class="py-4 px-6">Qty</th>
-                                <th class="py-4 px-6">Supplier</th>
-                                <th class="py-4 px-6">Petugas</th>
-                                <th class="py-4 px-6">Catatan</th>
+                            <tr class="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3 px-5">Waktu</th>
+                                <th class="py-3 px-5">Produk &amp; SKU</th>
+                                <th class="py-3 px-5">Alasan / Sumber</th>
+                                <th class="py-3 px-5">Supplier</th>
+                                <th class="py-3 px-5">Petugas</th>
+                                <th class="py-3 px-5 text-right">Perubahan</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-sm">
+                        <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
                             @forelse($logs as $log)
-                                <tr class="hover:bg-slate-50/90 transition-colors">
-                                    <td class="py-4 px-6 text-slate-500 whitespace-nowrap">{{ $log->created_at->format('d/m/Y H:i') }}</td>
-                                    <td class="py-4 px-6">
-                                        <p class="font-bold text-slate-800">{{ $log->product->name ?? '-' }}</p>
+                                @php
+                                    $isIncoming = $log->type === 'in';
+                                @endphp
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="py-3.5 px-5 text-slate-500 whitespace-nowrap tabular-nums text-xs">
+                                        {{ $log->created_at->format('d M Y, H:i') }}
+                                    </td>
+                                    <td class="py-3.5 px-5">
+                                        <p class="font-bold text-slate-900">{{ $log->product->name ?? 'Produk Terhapus' }}</p>
                                         @if($log->product)
-                                            <p class="text-[11px] text-slate-400 mt-0.5">{{ $log->product->sku }}</p>
+                                            <p class="text-[11px] font-mono text-slate-400 mt-0.5">{{ $log->product->sku }}</p>
                                         @endif
                                     </td>
-                                    <td class="py-4 px-6">
-                                        @if($log->type === 'in')
-                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-emerald-50 text-emerald-700 rounded-full">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                                Masuk (+{{ $log->qty }})
+                                    <td class="py-3.5 px-5 text-slate-700 max-w-xs">
+                                        <span class="line-clamp-2">{{ $log->notes ?? ($isIncoming ? 'Restock barang masuk' : 'Penyesuaian stok keluar') }}</span>
+                                    </td>
+                                    <td class="py-3.5 px-5 text-slate-600 whitespace-nowrap">
+                                        {{ $log->supplier->name ?? '—' }}
+                                    </td>
+                                    <td class="py-3.5 px-5 text-slate-600 whitespace-nowrap">
+                                        {{ $log->user->name ?? '—' }}
+                                    </td>
+                                    <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                                        @if($isIncoming)
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/80 tabular-nums">
+                                                +{{ $log->qty }} masuk
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-rose-50 text-rose-700 rounded-full">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                                Keluar (-{{ $log->qty }})
+                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200/80 tabular-nums">
+                                                -{{ $log->qty }} keluar
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="py-4 px-6 font-extrabold text-slate-800">{{ $log->qty }}</td>
-                                    <td class="py-4 px-6 text-slate-600">{{ $log->supplier->name ?? '-' }}</td>
-                                    <td class="py-4 px-6 text-slate-600">{{ $log->user->name ?? '-' }}</td>
-                                    <td class="py-4 px-6 text-slate-500 max-w-xs">{{ $log->notes ?? '-' }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="py-16 text-center">
-                                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                                        </div>
-                                        <p class="text-slate-600 font-semibold text-sm">Belum ada riwayat pergerakan stok</p>
-                                        <p class="text-slate-400 text-xs mt-1">Perubahan stok akan tampil otomatis di halaman ini.</p>
+                                    <td colspan="6" class="py-14 px-6 text-center">
+                                        <p class="text-slate-700 font-bold text-sm">Belum ada riwayat pergerakan stok</p>
+                                        <p class="text-slate-400 text-xs mt-1">Setiap barang masuk, penjualan kasir, atau penyesuaian stok akan tercatat di sini.</p>
                                     </td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
-            </div>
 
-            @if($logs->hasPages())
-                <div class="flex justify-end">
-                    {{ $logs->links() }}
-                </div>
-            @endif
+                @if($logs->hasPages())
+                    <div class="px-5 py-3.5 border-t border-slate-200/80 bg-slate-50/40 flex items-center justify-between gap-4">
+                        <p class="text-xs text-slate-500">
+                            Menampilkan <span class="font-bold text-slate-700">{{ $logs->firstItem() }}</span>–<span class="font-bold text-slate-700">{{ $logs->lastItem() }}</span> dari <span class="font-bold text-slate-700">{{ $logs->total() }}</span> catatan
+                        </p>
+                        <div>
+                            {{ $logs->withQueryString()->links() }}
+                        </div>
+                    </div>
+                @endif
+            </div>
         </div>
     </div>
 </x-app-layout>

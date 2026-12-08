@@ -142,6 +142,44 @@ html.dark:root[data-accent="rose"] {
     --chart-fill-bottom: rgba(232, 149, 170, 0.02);
 }
 
+/* Fokus input & tombol penyesuaian mengikuti variabel tema aktif */
+.restock-input,
+input.restock-input,
+select.restock-input {
+    border-width: 1px !important;
+    border-style: solid !important;
+    border-color: rgb(226 232 240) !important;
+    outline: 2px solid transparent !important;
+    outline-offset: 0px !important;
+    box-shadow: none !important;
+}
+
+.restock-input:focus,
+input.restock-input:focus,
+select.restock-input:focus {
+    border-width: 1.5px !important;
+    border-color: var(--brand-600, #4f46e5) !important;
+    outline: 2px solid transparent !important;
+    outline-offset: 0px !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-500, #6366f1) 18%, transparent) !important;
+}
+
+.restock-adjust-btn {
+    background-color: #ffffff !important;
+    color: var(--brand-600, #4f46e5) !important;
+    border: 1.5px solid color-mix(in srgb, var(--brand-500, #6366f1) 35%, transparent) !important;
+}
+
+.restock-adjust-btn:hover {
+    background-color: var(--brand-50, #eef2ff) !important;
+    border-color: var(--brand-600, #4f46e5) !important;
+}
+
+.restock-adjust-btn:focus {
+    outline: 2px solid transparent !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-500, #6366f1) 18%, transparent) !important;
+}
+
 /* =========================================================
    PEMETAAN UTILITAS WARNA KE TEMA AKTIF (LIGHT MODE)
    ========================================================= */
