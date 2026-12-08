@@ -10,7 +10,14 @@ class Transaction extends Model
     use BelongsToStore;
 
     protected $fillable = [
-        'user_id', 'invoice_number', 'total_amount', 'payment_amount', 'change_amount'
+        'user_id',
+        'invoice_number',
+        'subtotal_amount',
+        'discount_amount',
+        'tax_amount',
+        'total_amount',
+        'payment_amount',
+        'change_amount',
     ];
 
     public function user() {

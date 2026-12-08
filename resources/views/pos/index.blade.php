@@ -110,7 +110,13 @@
                         </div>
 
                         <div class="flex items-center justify-between pt-3 mt-3 border-t border-slate-100">
-                            <span class="text-sm font-extrabold text-slate-900" x-text="formatRupiah(product.sell_price)"></span>
+                            <div>
+                                <p class="text-sm font-extrabold text-slate-900" x-text="formatRupiah(product.sell_price)"></p>
+                                <p class="text-[10px] font-semibold text-rose-600" x-show="Number(product.discount_percent) > 0"
+                                   x-text="Number(product.discount_percent) + '% diskon · belum termasuk pajak'"></p>
+                                <p class="text-[10px] text-slate-400" x-show="Number(product.tax_percent) > 0"
+                                   x-text="'Pajak ' + Number(product.tax_percent) + '%'"></p>
+                            </div>
 
                             <div class="flex items-center space-x-1.5">
                                 <button type="button" @click="decrementProduct(product)"
@@ -170,8 +176,12 @@
                                         <span x-text="item.name"></span>
                                     </p>
                                     <p class="text-[11px] text-slate-400 mt-0.5" x-text="'@ ' + formatRupiah(item.price)"></p>
+                                    <p class="text-[11px] text-rose-600 mt-0.5" x-show="item.discount_percent > 0"
+                                       x-text="'Diskon ' + item.discount_percent + '%: -' + formatRupiah(lineBreakdown(item).discount_amount)"></p>
+                                    <p class="text-[11px] text-slate-400 mt-0.5" x-show="item.tax_percent > 0"
+                                       x-text="'Pajak ' + item.tax_percent + '%: ' + formatRupiah(lineBreakdown(item).tax_amount)"></p>
                                 </div>
-                                <span class="font-extrabold text-slate-900 shrink-0" x-text="formatRupiah(item.price * item.qty)"></span>
+                                <span class="font-extrabold text-slate-900 shrink-0" x-text="formatRupiah(lineBreakdown(item).total_amount)"></span>
                             </div>
                         </template>
                     </div>
@@ -182,7 +192,15 @@
                 <div class="space-y-2 text-xs">
                     <div class="flex justify-between text-slate-500">
                         <span>Subtotal</span>
-                        <span class="font-semibold text-slate-800" x-text="formatRupiah(totalAmount)"></span>
+                        <span class="font-semibold text-slate-800" x-text="formatRupiah(subtotalAmount)"></span>
+                    </div>
+                    <div class="flex justify-between text-rose-600" x-show="discountAmount > 0">
+                        <span>Diskon</span>
+                        <span class="font-semibold" x-text="'-' + formatRupiah(discountAmount)"></span>
+                    </div>
+                    <div class="flex justify-between text-slate-500" x-show="taxAmount > 0">
+                        <span>Pajak</span>
+                        <span class="font-semibold text-slate-800" x-text="formatRupiah(taxAmount)"></span>
                     </div>
                     <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-100">
                         <span>Total Bayar</span>
@@ -291,6 +309,9 @@
                     cashier: cashierName,
                     payment_method: 'cash',
                     items: [],
+                    subtotal_amount: 0,
+                    discount_amount: 0,
+                    tax_amount: 0,
                     total_amount: 0,
                     payment_amount: 0,
                     change_amount: 0
@@ -305,8 +326,20 @@
                     });
                 },
 
+                get subtotalAmount() {
+                    return this.cart.reduce((sum, item) => sum + this.lineBreakdown(item).subtotal_amount, 0);
+                },
+
+                get discountAmount() {
+                    return this.cart.reduce((sum, item) => sum + this.lineBreakdown(item).discount_amount, 0);
+                },
+
+                get taxAmount() {
+                    return this.cart.reduce((sum, item) => sum + this.lineBreakdown(item).tax_amount, 0);
+                },
+
                 get totalAmount() {
-                    return this.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                    return this.cart.reduce((sum, item) => sum + this.lineBreakdown(item).total_amount, 0);
                 },
 
                 get totalItems() {
@@ -320,6 +353,19 @@
 
                 formatRupiah(value) {
                     return 'Rp ' + Number(value || 0).toLocaleString('id-ID');
+                },
+
+                lineBreakdown(item) {
+                    const subtotalAmount = Math.round(Number(item.price) * item.qty);
+                    const discountAmount = Math.round(subtotalAmount * (Number(item.discount_percent) || 0) / 100);
+                    const taxAmount = Math.round((subtotalAmount - discountAmount) * (Number(item.tax_percent) || 0) / 100);
+
+                    return {
+                        subtotal_amount: subtotalAmount,
+                        discount_amount: discountAmount,
+                        tax_amount: taxAmount,
+                        total_amount: subtotalAmount - discountAmount + taxAmount
+                    };
                 },
 
                 formatNumber(value) {
@@ -352,6 +398,8 @@
                             product_id: product.id,
                             name: product.name,
                             price: Number(product.sell_price),
+                            discount_percent: Number(product.discount_percent) || 0,
+                            tax_percent: Number(product.tax_percent) || 0,
                             qty: 1
                         });
                     }
@@ -367,6 +415,9 @@
                         this.cart[idx].qty--;
                     } else {
                         this.cart.splice(idx, 1);
+                    }
+                    if (this.paymentMethod !== 'cash') {
+                        this.setPaymentAmount(this.totalAmount);
                     }
                 },
 
@@ -422,7 +473,7 @@
 
                         this.recentTransactions.unshift({
                             invoice_number: data.invoice_number,
-                            total_amount: total,
+                            total_amount: Number(data.total_amount),
                             time_label: 'Baru saja'
                         });
                         if (this.recentTransactions.length > 4) this.recentTransactions.pop();
@@ -434,9 +485,12 @@
                                         ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
                             cashier: cashierName,
                             payment_method: method,
-                            items,
-                            total_amount: total,
-                            payment_amount: paid,
+                            items: data.items,
+                            subtotal_amount: Number(data.subtotal_amount),
+                            discount_amount: Number(data.discount_amount),
+                            tax_amount: Number(data.tax_amount),
+                            total_amount: Number(data.total_amount),
+                            payment_amount: Number(data.payment_amount),
                             change_amount: Number(data.change_amount ?? Math.max(0, paid - total))
                         };
 

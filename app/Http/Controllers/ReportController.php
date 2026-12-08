@@ -51,7 +51,7 @@ class ReportController extends Controller
             ->get();
 
         $totalCost = $details->sum(fn($d) => ($d->product->buy_price ?? 0) * $d->qty);
-        $grossProfit = $totalRevenue - $totalCost;
+        $grossProfit = $totalRevenue - $transactions->sum('tax_amount') - $totalCost;
         $totalItemsSold = $details->sum('qty');
 
         // Pergerakan Stok (Masuk vs Keluar)
@@ -71,7 +71,8 @@ class ReportController extends Controller
             ->get()
             ->map(function ($product) use ($details) {
                 $soldQty = $details->where('product_id', $product->id)->sum('qty');
-                $revenue = $details->where('product_id', $product->id)->sum('subtotal');
+                $revenue = $details->where('product_id', $product->id)
+                    ->sum(fn ($detail) => $detail->subtotal - $detail->tax_amount);
                 $profit = $revenue - ($soldQty * $product->buy_price);
 
                 return (object) [
@@ -191,7 +192,7 @@ class ReportController extends Controller
             ->get();
 
         $totalCost = $details->sum(fn($d) => ($d->product->buy_price ?? 0) * $d->qty);
-        $grossProfit = $totalRevenue - $totalCost;
+        $grossProfit = $totalRevenue - $transactions->sum('tax_amount') - $totalCost;
 
         return view('reports.print', compact(
             'startDate',

@@ -56,6 +56,9 @@ class PosController extends Controller
 
         try {
             $transaction = DB::transaction(function () use ($validated, $request, $storeId) {
+                $subtotalAmount = 0;
+                $discountAmount = 0;
+                $taxAmount = 0;
                 $totalAmount = 0;
                 $preparedItems = [];
 
@@ -70,14 +73,21 @@ class PosController extends Controller
                         throw new \Exception("Stok produk '{$product->name}' tidak mencukupi (tersisa {$product->stock}).");
                     }
 
-                    $subtotal = $product->sell_price * $item['qty'];
-                    $totalAmount += $subtotal;
+                    $breakdown = $product->priceBreakdownForQuantity($item['qty']);
+                    $subtotalAmount += $breakdown['subtotal_amount'];
+                    $discountAmount += $breakdown['discount_amount'];
+                    $taxAmount += $breakdown['tax_amount'];
+                    $totalAmount += $breakdown['line_total'];
 
                     $preparedItems[] = [
                         'product' => $product,
                         'qty' => $item['qty'],
                         'price' => $product->sell_price,
-                        'subtotal' => $subtotal,
+                        'discount_percent' => $breakdown['discount_percent'],
+                        'discount_amount' => $breakdown['discount_amount'],
+                        'tax_percent' => $breakdown['tax_percent'],
+                        'tax_amount' => $breakdown['tax_amount'],
+                        'line_total' => $breakdown['line_total'],
                     ];
                 }
 
@@ -91,6 +101,9 @@ class PosController extends Controller
                     'store_id' => $storeId ?? $request->user()->store_id,
                     'user_id' => $request->user()->id,
                     'invoice_number' => $invoiceNumber,
+                    'subtotal_amount' => $subtotalAmount,
+                    'discount_amount' => $discountAmount,
+                    'tax_amount' => $taxAmount,
                     'total_amount' => $totalAmount,
                     'payment_amount' => $validated['payment_amount'],
                     'change_amount' => $validated['payment_amount'] - $totalAmount,
@@ -104,7 +117,11 @@ class PosController extends Controller
                         'product_id' => $item['product']->id,
                         'qty' => $item['qty'],
                         'price' => $item['price'],
-                        'subtotal' => $subtotal = $item['subtotal'],
+                        'discount_percent' => $item['discount_percent'],
+                        'discount_amount' => $item['discount_amount'],
+                        'tax_percent' => $item['tax_percent'],
+                        'tax_amount' => $item['tax_amount'],
+                        'subtotal' => $item['line_total'],
                     ]);
 
                     // Kurangi stok produk
@@ -124,10 +141,26 @@ class PosController extends Controller
                 return $transaction;
             });
 
+            $transaction->load('details.product');
+
             return response()->json([
                 'success' => true,
                 'message' => 'Transaksi berhasil disimpan!',
                 'invoice_number' => $transaction->invoice_number,
+                'items' => $transaction->details->map(fn ($detail) => [
+                    'product_id' => $detail->product_id,
+                    'name' => $detail->product->name,
+                    'qty' => $detail->qty,
+                    'price' => (float) $detail->price,
+                    'discount_percent' => (float) $detail->discount_percent,
+                    'discount_amount' => (float) $detail->discount_amount,
+                    'tax_percent' => (float) $detail->tax_percent,
+                    'tax_amount' => (float) $detail->tax_amount,
+                    'subtotal' => (float) $detail->subtotal,
+                ])->values(),
+                'subtotal_amount' => $transaction->subtotal_amount,
+                'discount_amount' => $transaction->discount_amount,
+                'tax_amount' => $transaction->tax_amount,
                 'total_amount' => $transaction->total_amount,
                 'payment_amount' => $transaction->payment_amount,
                 'change_amount' => $transaction->change_amount,
