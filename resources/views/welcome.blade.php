@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <style>
         @view-transition {
             navigation: auto;
@@ -19,6 +20,7 @@
     </style>
 </head>
 <body class="min-h-screen w-full bg-white text-zinc-950 selection:bg-zinc-950 selection:text-white overflow-x-hidden">
+    <div id="scrollProgress" class="scroll-progress-bar" aria-hidden="true"></div>
     <x-page-loader />
 
     <!-- HEADER BERSIH FULL WIDTH -->
@@ -148,28 +150,28 @@
     <!-- STRIP KEUNGGULAN UTAMA FULL WIDTH -->
     <section class="w-full border-y border-zinc-100 bg-white py-10">
         <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            <div class="flex items-start gap-3.5">
+            <div data-reveal style="--reveal-delay: 0ms;" class="flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 font-extrabold text-xs flex items-center justify-center shrink-0">01</div>
                 <div>
                     <h2 class="text-sm font-bold text-zinc-950">Potong Stok Otomatis</h2>
                     <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Stok berkurang real-time setiap transaksi selesai.</p>
                 </div>
             </div>
-            <div class="flex items-start gap-3.5">
+            <div data-reveal style="--reveal-delay: 80ms;" class="flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 font-extrabold text-xs flex items-center justify-center shrink-0">02</div>
                 <div>
                     <h2 class="text-sm font-bold text-zinc-950">Transaksi ACID Safe</h2>
                     <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Penguncian stok mencegah pembelian melebihi sisa barang.</p>
                 </div>
             </div>
-            <div class="flex items-start gap-3.5">
+            <div data-reveal style="--reveal-delay: 160ms;" class="flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 font-extrabold text-xs flex items-center justify-center shrink-0">03</div>
                 <div>
                     <h2 class="text-sm font-bold text-zinc-950">Kontrol Peran Multi-Role</h2>
                     <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Pemisahan akses Admin dan Kasir yang jelas dan terkelola.</p>
                 </div>
             </div>
-            <div class="flex items-start gap-3.5">
+            <div data-reveal style="--reveal-delay: 240ms;" class="flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 font-extrabold text-xs flex items-center justify-center shrink-0">04</div>
                 <div>
                     <h2 class="text-sm font-bold text-zinc-950">Audit Log Lengkap</h2>
@@ -182,7 +184,7 @@
     <!-- SECTION 2: FITUR UTAMA FULL WIDTH -->
     <section id="fitur" class="w-full py-16 sm:py-20 bg-white scroll-mt-16">
         <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-10">
-            <div class="max-w-3xl space-y-2">
+            <div data-reveal class="max-w-3xl space-y-2">
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">
                     Semua kebutuhan kasir dan stok dalam satu sistem
                 </h2>
@@ -192,7 +194,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
+                <div data-reveal="scale" style="--reveal-delay: 0ms;" class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
                     <span class="inline-block text-xs font-extrabold text-zinc-950 bg-white border border-zinc-200 px-2.5 py-1 rounded-md">Kasir POS</span>
                     <h3 class="text-lg font-extrabold text-zinc-950">Checkout Cepat &amp; Akurat</h3>
                     <p class="text-sm text-zinc-600 leading-relaxed">
@@ -200,7 +202,7 @@
                     </p>
                 </div>
 
-                <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
+                <div data-reveal="scale" style="--reveal-delay: 90ms;" class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
                     <span class="inline-block text-xs font-extrabold text-zinc-950 bg-white border border-zinc-200 px-2.5 py-1 rounded-md">Inventori</span>
                     <h3 class="text-lg font-extrabold text-zinc-950">Sinkronisasi Stok Otomatis</h3>
                     <p class="text-sm text-zinc-600 leading-relaxed">
@@ -208,7 +210,7 @@
                     </p>
                 </div>
 
-                <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
+                <div data-reveal="scale" style="--reveal-delay: 180ms;" class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-7 space-y-3">
                     <span class="inline-block text-xs font-extrabold text-zinc-950 bg-white border border-zinc-200 px-2.5 py-1 rounded-md">Akses &amp; Peran</span>
                     <h3 class="text-lg font-extrabold text-zinc-950">Manajemen Admin &amp; Kasir</h3>
                     <p class="text-sm text-zinc-600 leading-relaxed">
@@ -223,7 +225,7 @@
     <section id="modul" class="w-full py-16 sm:py-20 bg-zinc-950 text-white scroll-mt-16"
              x-data="{ activeTab: 'pos' }">
         <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-10">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="max-w-2xl space-y-2">
                     <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
                         Penjualan yang lebih tertata dimulai di sini
@@ -253,7 +255,8 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <div @click="activeTab = 'pos'"
+                <div data-reveal="scale" style="--reveal-delay: 0ms;"
+                     @click="activeTab = 'pos'"
                      :class="activeTab === 'pos' ? 'border-white/40 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'"
                      class="rounded-2xl border p-6 flex flex-col justify-between space-y-6 cursor-pointer transition">
                     <div class="rounded-xl bg-white text-zinc-950 p-4 space-y-2 text-xs">
@@ -269,7 +272,8 @@
                     </div>
                 </div>
 
-                <div @click="activeTab = 'stok'"
+                <div data-reveal="scale" style="--reveal-delay: 90ms;"
+                     @click="activeTab = 'stok'"
                      :class="activeTab === 'stok' ? 'border-white/40 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'"
                      class="rounded-2xl border p-6 flex flex-col justify-between space-y-6 cursor-pointer transition">
                     <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-2.5 text-xs">
@@ -290,7 +294,8 @@
                     </div>
                 </div>
 
-                <div @click="activeTab = 'akses'"
+                <div data-reveal="scale" style="--reveal-delay: 180ms;"
+                     @click="activeTab = 'akses'"
                      :class="activeTab === 'akses' ? 'border-white/40 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'"
                      class="rounded-2xl border p-6 flex flex-col justify-between space-y-6 cursor-pointer transition">
                     <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-4 flex flex-col items-center justify-center text-center py-5">
@@ -311,7 +316,7 @@
     <!-- SECTION 4: ALUR KERJA 3 LANGKAH FULL WIDTH -->
     <section id="alur" class="w-full py-16 sm:py-20 bg-white scroll-mt-16">
         <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-10">
-            <div class="max-w-3xl space-y-2">
+            <div data-reveal class="max-w-3xl space-y-2">
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">
                     Mulai operasional dalam 3 langkah
                 </h2>
@@ -321,7 +326,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <div class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
+                <div data-reveal style="--reveal-delay: 0ms;" class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
                     <span class="text-xs font-extrabold text-zinc-400">LANGKAH 1</span>
                     <h3 class="text-base font-extrabold text-zinc-950">Kelola Master Produk &amp; Kasir</h3>
                     <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
@@ -329,7 +334,7 @@
                     </p>
                 </div>
 
-                <div class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
+                <div data-reveal style="--reveal-delay: 90ms;" class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
                     <span class="text-xs font-extrabold text-zinc-400">LANGKAH 2</span>
                     <h3 class="text-base font-extrabold text-zinc-950">Proses Transaksi di POS</h3>
                     <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
@@ -337,7 +342,7 @@
                     </p>
                 </div>
 
-                <div class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
+                <div data-reveal style="--reveal-delay: 180ms;" class="rounded-2xl border border-zinc-200/90 p-6 space-y-2.5">
                     <span class="text-xs font-extrabold text-zinc-400">LANGKAH 3</span>
                     <h3 class="text-base font-extrabold text-zinc-950">Pantau Stok &amp; Laporan</h3>
                     <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
@@ -351,7 +356,7 @@
     <!-- SECTION 4B: BLOK METRIK & PERBANDINGAN FULL WIDTH -->
     <section id="peran" class="w-full py-16 sm:py-20 bg-white border-t border-zinc-100 scroll-mt-16">
         <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-10">
-            <div class="max-w-3xl space-y-2">
+            <div data-reveal class="max-w-3xl space-y-2">
                 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">
                     Lebih tertata dibanding catatan manual
                 </h2>
@@ -361,14 +366,14 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                <div class="rounded-2xl bg-zinc-100 p-7 sm:p-8 space-y-2">
+                <div data-reveal style="--reveal-delay: 0ms;" class="rounded-2xl bg-zinc-100 p-7 sm:p-8 space-y-2">
                     <p class="text-2xl sm:text-3xl font-extrabold text-zinc-950">Otomatis &amp; Real-Time</p>
                     <p class="text-sm text-zinc-600 leading-relaxed">
                         Setiap checkout langsung memotong stok produk dan mencatat mutasi tanpa rekap ulang manual.
                     </p>
                 </div>
 
-                <div class="rounded-2xl bg-zinc-100 p-7 sm:p-8 space-y-2">
+                <div data-reveal style="--reveal-delay: 90ms;" class="rounded-2xl bg-zinc-100 p-7 sm:p-8 space-y-2">
                     <p class="text-2xl sm:text-3xl font-extrabold text-zinc-950">Admin &amp; Kasir Terpisah</p>
                     <p class="text-sm text-zinc-600 leading-relaxed">
                         Pendaftaran akun penuh diperuntukkan bagi Admin, sedangkan akun Kasir dibuat oleh Admin untuk transaksi POS.
@@ -377,7 +382,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                <div class="rounded-2xl border border-zinc-200 p-6 space-y-2.5">
+                <div data-reveal style="--reveal-delay: 0ms;" class="rounded-2xl border border-zinc-200 p-6 space-y-2.5">
                     <h3 class="text-base font-extrabold text-zinc-950">Tanpa Retailify (Manual)</h3>
                     <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-600">
                         <li>• Hitung total dan kembalian berisiko keliru saat antrean padat.</li>
@@ -386,7 +391,7 @@
                     </ul>
                 </div>
 
-                <div class="rounded-2xl border border-zinc-950 p-6 space-y-2.5">
+                <div data-reveal style="--reveal-delay: 90ms;" class="rounded-2xl border border-zinc-950 p-6 space-y-2.5">
                     <h3 class="text-base font-extrabold text-zinc-950">Dengan Retailify</h3>
                     <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-700">
                         <li>• Kalkulasi otomatis, input nominal rapi, dan struk siap cetak.</li>
@@ -402,11 +407,11 @@
     <section id="faq" class="w-full py-16 sm:py-20 bg-white border-t border-zinc-100 scroll-mt-16"
              x-data="{ openFaq: 1 }">
         <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 space-y-8">
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
+            <h2 data-reveal class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
                 Pertanyaan yang sering diajukan
             </h2>
 
-            <div class="rounded-2xl border border-zinc-200 divide-y divide-zinc-200 overflow-hidden">
+            <div data-reveal="fade" class="rounded-2xl border border-zinc-200 divide-y divide-zinc-200 overflow-hidden">
                 <div>
                     <button type="button" @click="openFaq = openFaq === 1 ? null : 1"
                             class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-bold text-zinc-950">
@@ -445,7 +450,7 @@
 
     <!-- CLOSING CTA FULL WIDTH -->
     <section class="w-full py-16 bg-zinc-100 border-t border-zinc-200/80">
-        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div data-reveal class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="space-y-1.5">
                 <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
                     Siap mencoba Retailify untuk operasional toko Anda?
@@ -471,7 +476,7 @@
 
     <!-- FOOTER BERSIH FULL WIDTH -->
     <footer class="w-full bg-white border-t border-zinc-200 pt-14 pb-10">
-        <div class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20">
+        <div data-reveal="fade" class="w-full px-6 sm:px-10 lg:px-16 2xl:px-20">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-zinc-200">
                 <div class="lg:col-span-4 space-y-3">
                     <x-retailify-logo variant="dark" />
@@ -509,5 +514,57 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const progressEl = document.getElementById('scrollProgress');
+            const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+
+            function updateScrollProgress() {
+                if (!progressEl || prefersReduced) return;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+                progressEl.style.width = pct + '%';
+            }
+
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
+            window.addEventListener('resize', updateScrollProgress, { passive: true });
+            updateScrollProgress();
+
+            if (prefersReduced || !('IntersectionObserver' in window)) {
+                revealEls.forEach((el) => el.classList.add('is-revealed'));
+                return;
+            }
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-revealed');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    root: null,
+                    rootMargin: '0px 0px -8% 0px',
+                    threshold: 0.1
+                }
+            );
+
+            revealEls.forEach((el) => observer.observe(el));
+
+            window.addEventListener('scroll', () => {
+                const viewBottom = window.scrollY + window.innerHeight;
+                revealEls.forEach((el) => {
+                    if (!el.classList.contains('is-revealed') && el.offsetTop < viewBottom) {
+                        el.classList.add('is-revealed');
+                        observer.unobserve(el);
+                    }
+                });
+            }, { passive: true });
+        })();
+    </script>
 </body>
 </html>
